@@ -1,0 +1,366 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SPARKY MATCH & TYPE BOT</title>
+<meta name="description" content="SPARKY MATCH & TYPE BOT - Play, match, type and earn points.">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffe3f3,#eadcff,#ffffff);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  color: #493052;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  background: white;
+  padding: 28px;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #a66bb533;
+}
+
+.logo {
+  text-align: center;
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+h1 {
+  text-align: center;
+  color: #a344ad;
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.subtitle {
+  text-align: center;
+  color: #987e9e;
+  font-size: 13px;
+  margin-bottom: 25px;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tabs button {
+  flex: 1;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #f3e6fa;
+  color: #874394;
+  font-weight: bold;
+}
+
+.tabs button.active {
+  background: #ad60bb;
+  color: white;
+}
+
+input {
+  width: 100%;
+  padding: 14px;
+  margin: 8px 0;
+  border: 1px solid #ead4f0;
+  border-radius: 12px;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #b25bc3;
+}
+
+.main-btn {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  background: linear-gradient(90deg,#d66cbd,#9463d6);
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-btn:disabled {
+  opacity: .6;
+}
+
+.message {
+  text-align: center;
+  font-size: 13px;
+  margin-top: 15px;
+  overflow-wrap: anywhere;
+}
+
+.dashboard {
+  display: none;
+  text-align: center;
+}
+
+.dashboard h2 {
+  color: #a344ad;
+}
+
+.info {
+  background: #f9efff;
+  padding: 18px;
+  border-radius: 15px;
+  margin-top: 20px;
+}
+
+.logout {
+  background: #f3e6fa;
+  color: #874394;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div id="authSection">
+    <div class="logo">🌸</div>
+
+    <h1>SPARKY MATCH & TYPE BOT</h1>
+    <p class="subtitle">Welcome to SMTB!</p>
+
+    <div class="tabs">
+      <button id="loginTab" class="active"
+        onclick="showLogin()">LOGIN</button>
+
+      <button id="registerTab"
+        onclick="showRegister()">REGISTER</button>
+    </div>
+
+    <form id="authForm">
+
+      <div id="nameFields" class="hidden">
+        <input id="fullname" type="text"
+          placeholder="Full Name" maxlength="60">
+
+        <input id="username" type="text"
+          placeholder="Username" minlength="3"
+          maxlength="20">
+      </div>
+
+      <input id="email" type="email"
+        placeholder="Email Address" required>
+
+      <input id="password" type="password"
+        placeholder="Password (minimum 8 characters)"
+        minlength="8" required>
+
+      <button id="submitBtn" class="main-btn"
+        type="submit">LOGIN</button>
+
+    </form>
+
+    <p id="message" class="message"></p>
+  </div>
+
+  <div id="dashboard" class="dashboard">
+    <div class="logo">💜</div>
+    <h2>Welcome to SMTB!</h2>
+    <p id="welcomeText"></p>
+
+    <div class="info">
+      <h3>🌸 USER DASHBOARD</h3>
+      <p>Welcome to your account!</p>
+      <p>Games and points system coming soon.</p>
+    </div>
+
+    <button class="main-btn logout"
+      onclick="logout()">LOG OUT</button>
+  </div>
+
+</div>
+
+<script>
+// ==================================
+// SMTB SUPABASE CONFIGURATION
+// ==================================
+
+const SUPABASE_URL = "PASTE_YOUR_PROJECT_URL_HERE";
+const SUPABASE_KEY = "PASTE_YOUR_LEGACY_ANON_KEY_HERE";
+
+const db = window.supabase.createClient(
+  SUPABASE_URL,
+  SUPABASE_KEY
+);
+
+let currentMode = "login";
+
+function showMessage(text, color = "#a344ad") {
+  const msg = document.getElementById("message");
+  msg.textContent = text;
+  msg.style.color = color;
+}
+
+function showLogin() {
+  currentMode = "login";
+  document.getElementById("nameFields").classList.add("hidden");
+  document.getElementById("loginTab").classList.add("active");
+  document.getElementById("registerTab").classList.remove("active");
+  document.getElementById("submitBtn").textContent = "LOGIN";
+  showMessage("");
+}
+
+function showRegister() {
+  currentMode = "register";
+  document.getElementById("nameFields").classList.remove("hidden");
+  document.getElementById("registerTab").classList.add("active");
+  document.getElementById("loginTab").classList.remove("active");
+  document.getElementById("submitBtn").textContent = "CREATE ACCOUNT";
+  showMessage("");
+}
+
+// ==================================
+// REGISTER AND LOGIN
+// ==================================
+
+document.getElementById("authForm").addEventListener(
+  "submit", async function(e) {
+
+    e.preventDefault();
+
+    const btn = document.getElementById("submitBtn");
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    btn.disabled = true;
+    showMessage("Please wait...");
+
+    try {
+
+      if (currentMode === "register") {
+
+        const fullname = document.getElementById("fullname").value.trim();
+        const username = document.getElementById("username").value.trim();
+
+        if (!fullname || !username) {
+          throw new Error("Please complete your name and username.");
+        }
+
+        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
+          throw new Error("Username can only contain letters, numbers and underscores.");
+        }
+
+        const { data, error } = await db.auth.signUp({
+          email: email,
+          password: password,
+          options: {
+            data: {
+              full_name: fullname,
+              username: username
+            }
+          }
+        });
+
+        if (error) throw error;
+
+        if (data.session) {
+          showDashboard(data.user);
+        } else {
+          showMessage(
+            "Registration successful! Check your email to verify your account.",
+            "green"
+          );
+        }
+
+      } else {
+
+        const { data, error } = await db.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
+
+        if (error) throw error;
+
+        showDashboard(data.user);
+      }
+
+    } catch(error) {
+      showMessage(error.message, "red");
+    } finally {
+      btn.disabled = false;
+    }
+
+  }
+);
+
+// ==================================
+// USER DASHBOARD
+// ==================================
+
+function showDashboard(user) {
+
+  document.getElementById("authSection").style.display = "none";
+  document.getElementById("dashboard").style.display = "block";
+
+  const username =
+    user.user_metadata?.username ||
+    user.email;
+
+  document.getElementById("welcomeText").textContent =
+    "Hello, " + username + "! 💗";
+}
+
+async function logout() {
+  const { error } = await db.auth.signOut();
+
+  if (error) {
+    alert(error.message);
+    return;
+  }
+
+  location.reload();
+}
+
+// ==================================
+// CHECK EXISTING LOGIN SESSION
+// ==================================
+
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage(error.message, "red");
+    return;
+  }
+
+  if (data.session) {
+    showDashboard(data.session.user);
+  }
+}
+
+checkSession();
+
+</script>
+</body>
+</html>
+const SUPABASE_URL = " https://xrombxhmvgfphgvetekv.supabase.co/rest/v1/";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
