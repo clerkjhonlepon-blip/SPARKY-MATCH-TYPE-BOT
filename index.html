@@ -417,7 +417,13 @@ document.getElementById("authForm").addEventListener(
   "submit", async function(e) {
 
     e.preventDefault();
+"submit", async function(e) {
 
+  e.preventDefault();
+
+  alert("SMTB LOGIN BUTTON CONNECTED!");
+
+  const btn = document.getElementById("submitBtn");
     const btn = document.getElementById("submitBtn");
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
