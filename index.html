@@ -186,7 +186,66 @@ input:focus {
     <p id="message" class="message"></p>
   </div>
 
-  <div id="dashboard" class="dashboard">
+  
+<div id="dashboard" class="dashboard">
+
+  <header class="dash-header">
+    <div>
+      <small>WELCOME TO</small>
+      <h2>🌸 SMTB</h2>
+      <p id="welcomeText">Hello, User!</p>
+    </div>
+    <div class="avatar">💜</div>
+  </header>
+
+  <div class="points-card">
+    <small>YOUR TOTAL POINTS</small>
+    <h1 id="userPoints">0</h1>
+    <p>✨ Keep playing and collecting points!</p>
+  </div>
+
+  <h3>🎮 Choose Your Game</h3>
+
+  <div class="game-grid">
+    <button onclick="comingSoon('Number & Letter Scramble')">
+      🔢
+      <b>Number & Letter</b>
+      <small>Scramble Game</small>
+    </button>
+
+    <button onclick="comingSoon('Scramble Letter')">
+      🔤
+      <b>Scramble Letter</b>
+      <small>Word Challenge</small>
+    </button>
+  </div>
+
+  <h3>👤 Account Menu</h3>
+
+  <div class="menu-list">
+    <button onclick="comingSoon('My Profile')">
+      👤 My Profile
+    </button>
+
+    <button onclick="comingSoon('Scores & History')">
+      🏆 Scores & History
+    </button>
+
+    <button onclick="comingSoon('Cash In')">
+      💰 Cash In
+    </button>
+
+    <button onclick="comingSoon('Cash Out')">
+      💸 Cash Out
+    </button>
+  </div>
+
+  <button class="main-btn logout" onclick="logout()">
+    LOG OUT
+  </button>
+
+</div>
+
     <div class="logo">💜</div>
     <h2>Welcome to SMTB!</h2>
     <p id="welcomeText"></p>
