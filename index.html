@@ -135,6 +135,105 @@ input:focus {
 .hidden {
   display: none;
 }
+  
+.dash-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-align: left;
+  margin-bottom: 20px;
+}
+
+.dash-header h2 {
+  margin: 5px 0;
+  color: #a344ad;
+}
+
+.dash-header p {
+  font-size: 13px;
+  color: #987e9e;
+}
+
+.avatar {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: #f3e6fa;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+}
+
+.points-card {
+  background: linear-gradient(120deg,#dc8bd1,#9868d9);
+  color: white;
+  padding: 22px;
+  border-radius: 20px;
+  text-align: left;
+  margin-bottom: 25px;
+}
+
+.points-card h1 {
+  color: white;
+  font-size: 38px;
+  margin: 10px 0;
+}
+
+.points-card p {
+  font-size: 12px;
+}
+
+.game-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 25px;
+}
+
+.game-grid button {
+  background: #f8edff;
+  color: #864394;
+  border: 1px solid #ecd8f5;
+  border-radius: 16px;
+  padding: 20px 8px;
+  font-size: 26px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+}
+
+.game-grid small {
+  font-size: 11px;
+  color: #987e9e;
+}
+
+.game-grid b {
+  font-size: 13px;
+}
+
+.menu-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.menu-list button {
+  background: #fff7fd;
+  color: #874394;
+  border: 1px solid #f0dff5;
+  padding: 15px;
+  border-radius: 12px;
+  text-align: left;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.container:has(#dashboard[style*="block"]) {
+  max-width: 480px;
+}
+
 </style>
 </head>
 
@@ -396,28 +495,35 @@ document.getElementById("authForm").addEventListener(
 // USER DASHBOARD
 // ==================================
 
-function showDashboard(user) {
 
+async function showDashboard(user) {
   document.getElementById("authSection").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
 
+  const { data, error } = await db
+    .from("profiles")
+    .select("username, full_name, points")
+    .eq("id", user.id)
+    .maybeSingle();
+
   const username =
-    user.user_metadata?.username ||
+    data?.username ||
+    data?.full_name ||
     user.email;
 
   document.getElementById("welcomeText").textContent =
     "Hello, " + username + "! 💗";
-}
 
-async function logout() {
-  const { error } = await db.auth.signOut();
+  document.getElementById("userPoints").textContent =
+    data?.points ?? 0;
 
   if (error) {
-    alert(error.message);
-    return;
+    console.error("Profile error:", error.message);
   }
+}
 
-  location.reload();
+function comingSoon(game) {
+  alert(game + " is coming soon! 💗");
 }
 
 // ==================================
