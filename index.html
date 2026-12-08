@@ -414,18 +414,13 @@ function showRegister() {
 // ==================================
 // REGISTER AND LOGIN
 // ==================================
-
 document.getElementById("authForm").addEventListener(
   "submit", async function(e) {
 
     e.preventDefault();
-"submit", async function(e) {
 
-  e.preventDefault();
+    alert("SMTB LOGIN BUTTON CONNECTED!");
 
-  alert("SMTB LOGIN BUTTON CONNECTED!");
-
-  const btn = document.getElementById("submitBtn");
     const btn = document.getElementById("submitBtn");
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
@@ -434,7 +429,6 @@ document.getElementById("authForm").addEventListener(
     showMessage("Please wait...");
 
     try {
-
       if (currentMode === "register") {
 
         const fullname = document.getElementById("fullname").value.trim();
@@ -449,12 +443,12 @@ document.getElementById("authForm").addEventListener(
         }
 
         const { data, error } = await db.auth.signUp({
-          email: email,
-          password: password,
+          email,
+          password,
           options: {
             data: {
               full_name: fullname,
-              username: username
+              username
             }
           }
         });
@@ -462,7 +456,7 @@ document.getElementById("authForm").addEventListener(
         if (error) throw error;
 
         if (data.session) {
-          showDashboard(data.user);
+          await showDashboard(data.user);
         } else {
           showMessage(
             "Registration successful! Check your email to verify your account.",
@@ -473,13 +467,13 @@ document.getElementById("authForm").addEventListener(
       } else {
 
         const { data, error } = await db.auth.signInWithPassword({
-          email: email,
-          password: password
+          email,
+          password
         });
 
         if (error) throw error;
 
-        showDashboard(data.user);
+        await showDashboard(data.user);
       }
 
     } catch(error) {
@@ -487,9 +481,9 @@ document.getElementById("authForm").addEventListener(
     } finally {
       btn.disabled = false;
     }
-
   }
 );
+;
 
 // ==================================
 // USER DASHBOARD
