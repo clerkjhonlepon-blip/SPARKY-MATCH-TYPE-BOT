@@ -305,23 +305,42 @@ input:focus {
     <p>✨ Keep playing and collecting points!</p>
   </div>
 
-  <h3>🎮 Choose Your Game</h3>
+  
+<h3>🎮 Choose Your Game</h3>
 
-  <div class="game-grid">
-    <button onclick="comingSoon('Number & Letter Scramble')">
-      🔢
-      <b>Number & Letter</b>
-      <small>Scramble Game</small>
-    </button>
+<div class="game-grid">
+  <button onclick="openGame('number-letter')">
+    🔢
+    <b>Number & Letter</b>
+    <small>Scramble Game</small>
+  </button>
 
-    <button onclick="comingSoon('Scramble Letter')">
-      🔤
-      <b>Scramble Letter</b>
-      <small>Word Challenge</small>
-    </button>
-  </div>
+  <button onclick="openGame('scramble-letter')">
+    🔤
+    <b>Scramble Letter</b>
+    <small>Word Challenge</small>
+  </button>
+</div>
 
-  <h3>👤 Account Menu</h3>
+<div id="gameArea" style="display:none;">
+  <h3 id="gameTitle">🎮 Game</h3>
+  <h2 id="gameQuestion"></h2>
+
+  <input id="gameAnswer" type="text"
+    placeholder="Type your answer">
+
+  <button onclick="submitGameAnswer()">
+    SUBMIT ANSWER
+  </button>
+
+  <p id="gameMessage"></p>
+  <p id="gameScore">Points: 0.00</p>
+
+  <button onclick="closeGame()">⬅ Back to Games</button>
+</div>
+
+<h3>👤 Account Menu</h3>
+
 
   <div class="menu-list">
     <button onclick="comingSoon('My Profile')">
@@ -371,6 +390,145 @@ input:focus {
 
   showMessage("");
   }
+  
+let currentGame = "";
+let correctAnswer = "";
+let gamePoints = 0;
+let cooldownTimer = null;
+let cooldownSeconds = 30;
+let canSubmit = false;
+
+const scrambleWords = [
+  "APPLE", "ORANGE", "BANANA", "SCHOOL",
+  "COMPUTER", "PURPLE", "GARDEN", "MONKEY",
+  "PLANET", "FRIEND"
+];
+
+function openGame(game) {
+  currentGame = game;
+  gamePoints = 0;
+
+  document.getElementById("gameArea").style.display = "block";
+  document.querySelector(".game-grid").style.display = "none";
+
+  document.getElementById("gameTitle").textContent =
+    game === "number-letter"
+      ? "🔢 Number & Letter Scramble"
+      : "🔤 Scramble Letter";
+
+  document.getElementById("gameScore").textContent =
+    "Points: " + gamePoints.toFixed(2);
+
+  nextQuestion();
+}
+
+function nextQuestion() {
+  clearInterval(cooldownTimer);
+  canSubmit = true;
+
+  const input = document.getElementById("gameAnswer");
+  input.disabled = false;
+  input.value = "";
+  input.focus();
+
+  document.getElementById("gameMessage").textContent = "";
+  document.getElementById("gameQuestion").textContent =
+    currentGame === "number-letter"
+      ? generateSequence()
+      : generateScrambledWord();
+}
+
+function generateSequence() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let sequence = "";
+
+  for (let i = 0; i < 7; i++) {
+    sequence += chars[Math.floor(Math.random() * chars.length)];
+  }
+
+  correctAnswer = sequence;
+  return "Type this exact combination: " + sequence;
+}
+
+function generateScrambledWord() {
+  const word = scrambleWords[
+    Math.floor(Math.random() * scrambleWords.length)
+  ];
+
+  let scrambled = word;
+
+  while (scrambled === word && word.length > 1) {
+    scrambled = word.split("").sort(() => Math.random() - 0.5).join("");
+  }
+
+  correctAnswer = word;
+  return "Unscramble this word: " + scrambled;
+}
+
+function submitGameAnswer() {
+  if (!canSubmit) return;
+
+  const input = document.getElementById("gameAnswer");
+  const answer = input.value.trim().toUpperCase();
+
+  if (!answer) {
+    document.getElementById("gameMessage").textContent =
+      "Please type your answer first.";
+    return;
+  }
+
+  canSubmit = false;
+  input.disabled = true;
+
+  if (answer === correctAnswer) {
+    const randomCents = Math.floor(Math.random() * 103) + 10;
+    const earned = randomCents / 100;
+
+    gamePoints += earned;
+
+    document.getElementById("gameMessage").textContent =
+      "✅ Correct! +" + earned.toFixed(2) + " game points!";
+  } else {
+    document.getElementById("gameMessage").textContent =
+      "❌ Incorrect! The correct answer was " + correctAnswer;
+  }
+
+  document.getElementById("gameScore").textContent =
+    "Points: " + gamePoints.toFixed(2);
+
+  startCooldown();
+}
+
+function startCooldown() {
+  cooldownSeconds = 30;
+
+  document.getElementById("gameMessage").textContent +=
+    " Next question in " + cooldownSeconds + " seconds.";
+
+  cooldownTimer = setInterval(() => {
+    cooldownSeconds--;
+
+    if (cooldownSeconds > 0) {
+      document.getElementById("gameMessage").textContent =
+        document.getElementById("gameMessage").textContent
+          .replace(/\d+ seconds\./, cooldownSeconds + " seconds.");
+    } else {
+      clearInterval(cooldownTimer);
+      document.getElementById("gameMessage").textContent =
+        "🎮 Get ready for the next question!";
+      nextQuestion();
+    }
+  }, 1000);
+}
+
+function closeGame() {
+  clearInterval(cooldownTimer);
+  canSubmit = false;
+
+  document.getElementById("gameArea").style.display = "none";
+  document.querySelector(".game-grid").style.display = "grid";
+}
+
 // ==================================
 // SMTB SUPABASE CONFIGURATION
 // ==================================
