@@ -395,7 +395,7 @@ let currentGame = "";
 let correctAnswer = "";
 let gamePoints = 0;
 let cooldownTimer = null;
-let cooldownSeconds = 30;
+let cooldownSeconds = 20;
 let canSubmit = false;
 
 const scrambleWords = [
@@ -500,7 +500,7 @@ function submitGameAnswer() {
 }
 
 function startCooldown() {
-  cooldownSeconds = 30;
+  cooldownSeconds = 20;
 
   document.getElementById("gameMessage").textContent +=
     " Next question in " + cooldownSeconds + " seconds.";
