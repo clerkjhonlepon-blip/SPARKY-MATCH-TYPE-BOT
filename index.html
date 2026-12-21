@@ -1,396 +1,116 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPARKY MATCH & TYPE BOT</title>
+<title>SPARKY MATCH &amp; TYPE BOT</title>
 <meta name="description" content="SPARKY MATCH & TYPE BOT - Play, match, type and earn points.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#ffe3f3,#eadcff,#ffffff);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
-  color: #493052;
-}
-
-.container {
-  width: 100%;
-  max-width: 420px;
-  background: white;
-  padding: 28px;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #a66bb533;
-}
-
-.logo {
-  text-align: center;
-  font-size: 38px;
-  margin-bottom: 8px;
-}
-
-h1 {
-  text-align: center;
-  color: #a344ad;
-  font-size: 23px;
-  margin: 5px 0;
-}
-
-.subtitle {
-  text-align: center;
-  color: #987e9e;
-  font-size: 13px;
-  margin-bottom: 25px;
-}
-
-.tabs {
-  display: flex;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.tabs button {
-  flex: 1;
-  padding: 12px;
-  border: none;
-  border-radius: 12px;
-  background: #f3e6fa;
-  color: #874394;
-  font-weight: bold;
-}
-
-.tabs button.active {
-  background: #ad60bb;
-  color: white;
-}
-
-input {
-  width: 100%;
-  padding: 14px;
-  margin: 8px 0;
-  border: 1px solid #ead4f0;
-  border-radius: 12px;
-  outline: none;
-  font-size: 14px;
-}
-
-input:focus {
-  border-color: #b25bc3;
-}
-
-.main-btn {
-  width: 100%;
-  padding: 14px;
-  margin-top: 15px;
-  background: linear-gradient(90deg,#d66cbd,#9463d6);
-  border: none;
-  border-radius: 12px;
-  color: white;
-  font-size: 16px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.main-btn:disabled {
-  opacity: .6;
-}
-
-.message {
-  text-align: center;
-  font-size: 13px;
-  margin-top: 15px;
-  overflow-wrap: anywhere;
-}
-
-.dashboard {
-  display: none;
-  text-align: center;
-}
-
-.dashboard h2 {
-  color: #a344ad;
-}
-
-.info {
-  background: #f9efff;
-  padding: 18px;
-  border-radius: 15px;
-  margin-top: 20px;
-}
-
-.logout {
-  background: #f3e6fa;
-  color: #874394;
-}
-
-.hidden {
-  display: none;
-}
-  
-.dash-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  text-align: left;
-  margin-bottom: 20px;
-}
-
-.dash-header h2 {
-  margin: 5px 0;
-  color: #a344ad;
-}
-
-.dash-header p {
-  font-size: 13px;
-  color: #987e9e;
-}
-
-.avatar {
-  width: 55px;
-  height: 55px;
-  border-radius: 50%;
-  background: #f3e6fa;
-  display: grid;
-  place-items: center;
-  font-size: 28px;
-}
-
-.points-card {
-  background: linear-gradient(120deg,#dc8bd1,#9868d9);
-  color: white;
-  padding: 22px;
-  border-radius: 20px;
-  text-align: left;
-  margin-bottom: 25px;
-}
-
-.points-card h1 {
-  color: white;
-  font-size: 38px;
-  margin: 10px 0;
-}
-
-.points-card p {
-  font-size: 12px;
-}
-
-.game-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin-bottom: 25px;
-}
-
-.game-grid button {
-  background: #f8edff;
-  color: #864394;
-  border: 1px solid #ecd8f5;
-  border-radius: 16px;
-  padding: 20px 8px;
-  font-size: 26px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 9px;
-  cursor: pointer;
-}
-
-.game-grid small {
-  font-size: 11px;
-  color: #987e9e;
-}
-
-.game-grid b {
-  font-size: 13px;
-}
-
-.menu-list {
-  display: grid;
-  gap: 10px;
-  margin-bottom: 20px;
-}
-
-.menu-list button {
-  background: #fff7fd;
-  color: #874394;
-  border: 1px solid #f0dff5;
-  padding: 15px;
-  border-radius: 12px;
-  text-align: left;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.container:has(#dashboard[style*="block"]) {
-  max-width: 480px;
-}
-#dashboard {
-  display: none;
-  }
+:root{--pink:#f044dc;--purple:#8d35ff;--deep:#10052f;--cyan:#55dfff;--ink:#291044}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;padding:22px 14px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 15% 10%,#3d1688 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#5c168d 0,transparent 35%),linear-gradient(135deg,#08051f,#17043e 55%,#08051f);overflow-x:hidden}
+body:before{content:"✦  ·  ✧      ✦       ·       ✧      ✦";position:fixed;inset:10px 0 auto;text-align:center;color:#c8a4ff;letter-spacing:18px;opacity:.55;pointer-events:none}
+.container{width:100%;max-width:460px;padding:17px;border:1px solid #a94cff;border-radius:27px;background:linear-gradient(145deg,rgba(29,9,72,.96),rgba(11,5,39,.97));box-shadow:0 0 18px #a52dff,0 0 48px #7023c866,inset 0 0 22px #9d38ff22;position:relative;overflow:hidden}
+.hero{width:100%;height:clamp(125px,34vw,190px);border-radius:18px;border:1px solid #b85aff;overflow:hidden;box-shadow:0 0 18px #9d39ff;margin-bottom:17px;background:#17063e}
+.hero img{width:100%;height:100%;display:block;object-fit:cover;object-position:center 42%}
+.logo{text-align:center;font-size:34px;margin:4px 0 3px;text-shadow:0 0 14px #f044dc}
+h1{margin:5px 0;text-align:center;font-size:21px;line-height:1.25;color:#fff;text-shadow:0 0 12px #d34cff}
+.subtitle{text-align:center;color:#d8c0ff;font-size:13px;margin:7px 0 20px}
+.tabs{display:flex;gap:9px;margin:0 0 17px}
+.tabs button{flex:1;padding:12px 8px;border:1px solid #b85aff;border-radius:12px;background:#291052;color:#e8d8ff;font-weight:800;cursor:pointer}
+.tabs button.active{background:linear-gradient(100deg,#f044dc,#8d35ff);color:white;box-shadow:0 0 13px #c43bff}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #d6a7ff;border-radius:12px;outline:none;font-size:14px;background:#fffaff;color:#291044}
+input:focus{border-color:#f044dc;box-shadow:0 0 0 3px #d84cff33}
+.main-btn{width:100%;padding:14px;margin-top:13px;background:linear-gradient(100deg,#f044dc,#9b35ff);border:1px solid #f7a8ff;border-radius:13px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 5px 18px #9a2bff55}
+.main-btn:disabled{opacity:.6;cursor:not-allowed}
+.message{text-align:center;font-size:13px;margin-top:14px;overflow-wrap:anywhere;color:#f5dfff}
+.dashboard{display:none;text-align:center}
+.dash-header{display:flex;justify-content:space-between;align-items:center;text-align:left;margin:4px 0 18px;padding:12px;border:1px solid #7133d9;border-radius:16px;background:linear-gradient(110deg,#210954,#351071)}
+.dash-header h2{margin:4px 0;color:#fff}.dash-header p{font-size:13px;color:#e0caff;margin:4px 0}.dash-header small{color:#d4b2ff;letter-spacing:1px}
+.avatar{width:52px;height:52px;flex:0 0 52px;border-radius:50%;background:linear-gradient(135deg,#f044dc,#7b35ff);display:grid;place-items:center;font-size:26px;border:2px solid #e4b6ff;box-shadow:0 0 14px #b64cff}
+.points-card{background:linear-gradient(115deg,#e33bd4,#8b39f4 65%,#4d5bff);color:white;padding:20px;border-radius:18px;text-align:left;margin-bottom:23px;border:1px solid #f5aaff;box-shadow:0 0 18px #9e3cff55}
+.points-card h1{color:white;font-size:37px;margin:9px 0;text-align:left}.points-card p{font-size:12px;margin:0}
+.section-title{margin:20px 0 12px;color:#fff;text-align:left;font-size:17px}
+.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:23px}
+.game-grid button{min-width:0;background:linear-gradient(145deg,#fff,#ead7ff);color:#451078;border:1px solid #e7baff;border-radius:15px;padding:17px 7px;font-size:25px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;box-shadow:0 4px 12px #0003}
+.game-grid small{font-size:11px;color:#8050a8}.game-grid b{font-size:12px}
+.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
+.menu-list button{background:linear-gradient(135deg,#fff,#ead7ff);color:#4b167d;border:1px solid #e5b6ff;padding:14px 10px;border-radius:12px;text-align:left;font-weight:bold;cursor:pointer;font-size:13px}
+.logout{background:linear-gradient(100deg,#32105e,#211047);border:1px solid #b96bff;color:#f5eaff}
+#gameArea{padding:15px;margin:12px 0 20px;border:1px solid #9f55ff;border-radius:16px;background:#1b0a45;box-shadow:inset 0 0 18px #9c36ff22}
+#gameArea h2{overflow-wrap:anywhere;color:#fff;font-size:19px}#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:11px;background:linear-gradient(100deg,#f044dc,#8d35ff);color:white;font-weight:bold;cursor:pointer}
+#gameArea #gameMessage{font-size:13px;color:#f4d9ff;overflow-wrap:anywhere}
+.hidden{display:none!important}
+@media(max-width:380px){.container{padding:12px}.menu-list button{font-size:12px}.game-grid b{font-size:11px}.hero{height:120px}}
 </style>
 </head>
-
 <body>
-
 <div class="container">
+  <div class="hero"><img src="smtb-banner.png" alt="SPARKY MATCH & TYPE BOT banner"></div>
 
-  <div id="authSection">
-    <div class="logo">🌸</div>
-
-    <h1>SPARKY MATCH & TYPE BOT</h1>
-    <p class="subtitle">Welcome to SMTB!</p>
-
-<div class="tabs">
-  <button type="button" id="loginTab"
-    class="active" onclick="showLogin()"LOGIN
-    
-  </button>
-
-  <button type="button" id="registerTab"
-    onclick="showRegister()"REGISTER
-    
-    </button>
-</div>
-
-    <form id="authForm">
-
-      <div id="nameFields" class="hidden">
-        <input id="fullname" type="text"
-          placeholder="Full Name" maxlength="60">
-
-        <input id="username" type="text"
-          placeholder="Username" minlength="3"
-          maxlength="20">
-      </div>
-
-      <input id="email" type="email"
-        placeholder="Email Address" required>
-
-      <input id="password" type="password"
-        placeholder="Password (minimum 8 characters)"
-        minlength="8" required>
-
-      <button id="submitBtn" class="main-btn"
-        type="submit">LOGIN</button>
-
-    </form>
-
-    <p id="message" class="message"></p>
-  </div>
-
-  
-<div id="dashboard" class="dashboard">
-
-  <header class="dash-header">
-    <div>
-      <small>WELCOME TO</small>
-      <h2>🌸 SMTB</h2>
-      <p id="welcomeText">Hello, User!</p>
+  <section id="authSection">
+    <div class="logo">💜</div>
+    <h1>SPARKY MATCH &amp; TYPE BOT</h1>
+    <p class="subtitle">PLAY • MATCH • TYPE • EARN POINTS</p>
+    <div class="tabs">
+      <button type="button" id="loginTab" class="active" onclick="showLogin()">LOGIN</button>
+      <button type="button" id="registerTab" onclick="showRegister()">REGISTER</button>
     </div>
-    <div class="avatar">💜</div>
-  </header>
+    <form id="authForm">
+      <div id="nameFields" class="hidden">
+        <input id="fullname" type="text" placeholder="Full Name" maxlength="60" autocomplete="name">
+        <input id="username" type="text" placeholder="Username" minlength="3" maxlength="20" autocomplete="username">
+      </div>
+      <input id="email" type="email" placeholder="Email Address" required autocomplete="email">
+      <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required autocomplete="current-password">
+      <button id="submitBtn" class="main-btn" type="submit">LOGIN</button>
+    </form>
+    <p id="message" class="message" aria-live="polite"></p>
+  </section>
 
-  <div class="points-card">
-    <small>YOUR TOTAL POINTS</small>
-    <h1 id="userPoints">0</h1>
-    <p>✨ Keep playing and collecting points!</p>
-  </div>
+  <section id="dashboard" class="dashboard">
+    <header class="dash-header">
+      <div><small>WELCOME TO</small><h2>🌸 SMTB</h2><p id="welcomeText">Hello, User!</p></div>
+      <div class="avatar">💜</div>
+    </header>
+    <div class="points-card"><small>YOUR TOTAL POINTS</small><h1 id="userPoints">0</h1><p>✨ Keep playing and collecting points!</p></div>
 
-  
-<h3>🎮 Choose Your Game</h3>
+    <h3 class="section-title">🎮 Choose Your Game</h3>
+    <div class="game-grid">
+      <button type="button" onclick="openGame('number-letter')">🔢<b>Number &amp; Letter</b><small>Scramble Game</small></button>
+      <button type="button" onclick="openGame('scramble-letter')">🔤<b>Scramble Letter</b><small>Word Challenge</small></button>
+    </div>
 
-<div class="game-grid">
-  <button onclick="openGame('number-letter')">
-    🔢
-    <b>Number & Letter</b>
-    <small>Scramble Game</small>
-  </button>
+    <div id="gameArea" style="display:none;">
+      <h3 id="gameTitle">🎮 Game</h3><h2 id="gameQuestion"></h2>
+      <input id="gameAnswer" type="text" placeholder="Type your answer" autocomplete="off">
+      <button type="button" onclick="submitGameAnswer()">SUBMIT ANSWER</button>
+      <p id="gameMessage" aria-live="polite"></p><p id="gameScore">Points: 0.00</p>
+      <button type="button" onclick="closeGame()">⬅ Back to Games</button>
+    </div>
 
-  <button onclick="openGame('scramble-letter')">
-    🔤
-    <b>Scramble Letter</b>
-    <small>Word Challenge</small>
-  </button>
+    <h3 class="section-title">👤 Account Menu</h3>
+    <div class="menu-list">
+      <button type="button" onclick="comingSoon('My Profile')">👤 My Profile</button>
+      <button type="button" onclick="comingSoon('Scores & History')">🏆 Scores &amp; History</button>
+      <button type="button" onclick="comingSoon('Cash In')">💰 Cash In</button>
+      <button type="button" onclick="comingSoon('Cash Out')">💸 Cash Out</button>
+    </div>
+    <button type="button" class="main-btn logout" onclick="logout()">LOG OUT</button>
+  </section>
 </div>
 
-<div id="gameArea" style="display:none;">
-  <h3 id="gameTitle">🎮 Game</h3>
-  <h2 id="gameQuestion"></h2>
-
-  <input id="gameAnswer" type="text"
-    placeholder="Type your answer">
-
-  <button onclick="submitGameAnswer()">
-    SUBMIT ANSWER
-  </button>
-
-  <p id="gameMessage"></p>
-  <p id="gameScore">Points: 0.00</p>
-
-  <button onclick="closeGame()">⬅ Back to Games</button>
-</div>
-
-<h3>👤 Account Menu</h3>
-
-
-  <div class="menu-list">
-    <button onclick="comingSoon('My Profile')">
-      👤 My Profile
-    </button>
-
-    <button onclick="comingSoon('Scores & History')">
-      🏆 Scores & History
-    </button>
-
-    <button onclick="comingSoon('Cash In')">
-      💰 Cash In
-    </button>
-
-    <button onclick="comingSoon('Cash Out')">
-      💸 Cash Out
-    </button>
-  </div>
-
-  <button class="main-btn logout" onclick="logout()">
-    LOG OUT
-  </button>
-
-</div>
-    
-    <button class="main-btn logout"
-      onclick="logout()">LOG OUT</button>
-  </div>
-
-  </div>
-    
 <script>
-  function showRegister() {
-  currentMode = "register";
+// ==================================
+// SMTB SUPABASE CONFIGURATION
+// ==================================
+// Keep your existing project credentials. The URL must NOT end with a colon.
+const SUPABASE_URL = "https://xrombxhmvgfphgvetekv.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
-  document.getElementById("nameFields")
-    .classList.remove("hidden");
-
-  document.getElementById("registerTab")
-    .classList.add("active");
-
-  document.getElementById("loginTab")
-    .classList.remove("active");
-
-  document.getElementById("submitBtn")
-    .textContent = "CREATE ACCOUNT";
-
-  showMessage("");
-  }
-  
+let currentMode = "login";
 let currentGame = "";
 let correctAnswer = "";
 let gamePoints = 0;
@@ -398,307 +118,163 @@ let cooldownTimer = null;
 let cooldownSeconds = 20;
 let canSubmit = false;
 
-const scrambleWords = [
-  "APPLE", "ORANGE", "BANANA", "SCHOOL",
-  "COMPUTER", "PURPLE", "GARDEN", "MONKEY",
-  "PLANET", "FRIEND"
-];
+const scrambleWords = ["APPLE","ORANGE","BANANA","SCHOOL","COMPUTER","PURPLE","GARDEN","MONKEY","PLANET","FRIEND"];
 
-function openGame(game) {
-  currentGame = game;
-  gamePoints = 0;
-
-  document.getElementById("gameArea").style.display = "block";
-  document.querySelector(".game-grid").style.display = "none";
-
-  document.getElementById("gameTitle").textContent =
-    game === "number-letter"
-      ? "🔢 Number & Letter Scramble"
-      : "🔤 Scramble Letter";
-
-  document.getElementById("gameScore").textContent =
-    "Points: " + gamePoints.toFixed(2);
-
-  nextQuestion();
-}
-
-function nextQuestion() {
-  clearInterval(cooldownTimer);
-  canSubmit = true;
-
-  const input = document.getElementById("gameAnswer");
-  input.disabled = false;
-  input.value = "";
-  input.focus();
-
-  document.getElementById("gameMessage").textContent = "";
-  document.getElementById("gameQuestion").textContent =
-    currentGame === "number-letter"
-      ? generateSequence()
-      : generateScrambledWord();
-}
-
-function generateSequence() {
-  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let sequence = "";
-
-  for (let i = 0; i < 7; i++) {
-    sequence += chars[Math.floor(Math.random() * chars.length)];
-  }
-
-  correctAnswer = sequence;
-  return "Type this exact combination: " + sequence;
-}
-
-function generateScrambledWord() {
-  const word = scrambleWords[
-    Math.floor(Math.random() * scrambleWords.length)
-  ];
-
-  let scrambled = word;
-
-  while (scrambled === word && word.length > 1) {
-    scrambled = word.split("").sort(() => Math.random() - 0.5).join("");
-  }
-
-  correctAnswer = word;
-  return "Unscramble this word: " + scrambled;
-}
-
-function submitGameAnswer() {
-  if (!canSubmit) return;
-
-  const input = document.getElementById("gameAnswer");
-  const answer = input.value.trim().toUpperCase();
-
-  if (!answer) {
-    document.getElementById("gameMessage").textContent =
-      "Please type your answer first.";
-    return;
-  }
-
-  canSubmit = false;
-  input.disabled = true;
-
-  if (answer === correctAnswer) {
-    const randomCents = Math.floor(Math.random() * 103) + 10;
-    const earned = randomCents / 100;
-
-    gamePoints += earned;
-
-    document.getElementById("gameMessage").textContent =
-      "✅ Correct! +" + earned.toFixed(2) + " game points!";
-  } else {
-    document.getElementById("gameMessage").textContent =
-      "❌ Incorrect! The correct answer was " + correctAnswer;
-  }
-
-  document.getElementById("gameScore").textContent =
-    "Points: " + gamePoints.toFixed(2);
-
-  startCooldown();
-}
-
-function startCooldown() {
-  cooldownSeconds = 20;
-
-  document.getElementById("gameMessage").textContent +=
-    " Next question in " + cooldownSeconds + " seconds.";
-
-  cooldownTimer = setInterval(() => {
-    cooldownSeconds--;
-
-    if (cooldownSeconds > 0) {
-      document.getElementById("gameMessage").textContent =
-        document.getElementById("gameMessage").textContent
-          .replace(/\d+ seconds\./, cooldownSeconds + " seconds.");
-    } else {
-      clearInterval(cooldownTimer);
-      document.getElementById("gameMessage").textContent =
-        "🎮 Get ready for the next question!";
-      nextQuestion();
-    }
-  }, 1000);
-}
-
-function closeGame() {
-  clearInterval(cooldownTimer);
-  canSubmit = false;
-
-  document.getElementById("gameArea").style.display = "none";
-  document.querySelector(".game-grid").style.display = "grid";
-}
-
-// ==================================
-// SMTB SUPABASE CONFIGURATION
-// ==================================
-
-const SUPABASE_URL = "https://xrombxhmvgfphgvetekv.supabase.co:";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
-
-
-const db = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
-
-
-let currentMode = "login";
-
-function showMessage(text, color = "#a344ad") {
+function showMessage(text, color = "#f5dfff") {
   const msg = document.getElementById("message");
   msg.textContent = text;
   msg.style.color = color;
 }
-
 function showLogin() {
   currentMode = "login";
   document.getElementById("nameFields").classList.add("hidden");
   document.getElementById("loginTab").classList.add("active");
   document.getElementById("registerTab").classList.remove("active");
   document.getElementById("submitBtn").textContent = "LOGIN";
+  document.getElementById("password").autocomplete = "current-password";
   showMessage("");
 }
-
 function showRegister() {
   currentMode = "register";
   document.getElementById("nameFields").classList.remove("hidden");
   document.getElementById("registerTab").classList.add("active");
   document.getElementById("loginTab").classList.remove("active");
   document.getElementById("submitBtn").textContent = "CREATE ACCOUNT";
+  document.getElementById("password").autocomplete = "new-password";
   showMessage("");
 }
 
 // ==================================
 // REGISTER AND LOGIN
 // ==================================
-document.getElementById("authForm").addEventListener(
-  "submit", async function(e) {
-
-    e.preventDefault();
-
-    alert("SMTB LOGIN BUTTON CONNECTED!");
-
-    const btn = document.getElementById("submitBtn");
-    const email = document.getElementById("email").value.trim();
-    const password = document.getElementById("password").value;
-
-    btn.disabled = true;
-    showMessage("Please wait...");
-
-    try {
-      if (currentMode === "register") {
-
-        const fullname = document.getElementById("fullname").value.trim();
-        const username = document.getElementById("username").value.trim();
-
-        if (!fullname || !username) {
-          throw new Error("Please complete your name and username.");
-        }
-
-        if (!/^[a-zA-Z0-9_]+$/.test(username)) {
-          throw new Error("Username can only contain letters, numbers and underscores.");
-        }
-
-        const { data, error } = await db.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              full_name: fullname,
-              username
-            }
-          }
-        });
-
-        if (error) throw error;
-
-        if (data.session) {
-          await showDashboard(data.user);
-        } else {
-          showMessage(
-            "Registration successful! Check your email to verify your account.",
-            "green"
-          );
-        }
-
-      } else {
-
-        const { data, error } = await db.auth.signInWithPassword({
-          email,
-          password
-        });
-
-        if (error) throw error;
-
-        await showDashboard(data.user);
+document.getElementById("authForm").addEventListener("submit", async function(e) {
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+  btn.disabled = true;
+  showMessage("Please wait...");
+  try {
+    if (currentMode === "register") {
+      const fullname = document.getElementById("fullname").value.trim();
+      const username = document.getElementById("username").value.trim();
+      if (!fullname || !username) throw new Error("Please complete your name and username.");
+      if (username.length < 3 || username.length > 20 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+        throw new Error("Username must be 3–20 characters and use only letters, numbers, or underscores.");
       }
-
-    } catch(error) {
-      showMessage(error.message, "red");
-    } finally {
-      btn.disabled = false;
+      const {data,error} = await db.auth.signUp({email,password,options:{data:{full_name:fullname,username}}});
+      if (error) throw error;
+      if (data.session) await showDashboard(data.user);
+      else showMessage("Registration successful! Check your email to verify your account.", "#8ff0b0");
+    } else {
+      const {data,error} = await db.auth.signInWithPassword({email,password});
+      if (error) throw error;
+      await showDashboard(data.user);
     }
+  } catch(error) {
+    showMessage(error.message || "Something went wrong. Please try again.", "#ff9aaa");
+  } finally {
+    btn.disabled = false;
   }
-);
-;
+});
 
 // ==================================
 // USER DASHBOARD
 // ==================================
-
-
 async function showDashboard(user) {
   document.getElementById("authSection").style.display = "none";
   document.getElementById("dashboard").style.display = "block";
+  const {data,error} = await db.from("profiles").select("username, full_name, points").eq("id",user.id).maybeSingle();
+  const username = data?.username || data?.full_name || user.email || "User";
+  document.getElementById("welcomeText").textContent = "Hello, " + username + "! 💗";
+  document.getElementById("userPoints").textContent = data?.points ?? 0;
+  if (error) console.error("Profile error:",error.message);
+}
+async function logout() {
+  clearInterval(cooldownTimer);
+  const {error} = await db.auth.signOut();
+  if (error) { alert(error.message); return; }
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("authSection").style.display = "block";
+  document.getElementById("authForm").reset();
+  showLogin();
+}
+function comingSoon(section) { alert(section + " is coming soon! 💗"); }
 
-  const { data, error } = await db
-    .from("profiles")
-    .select("username, full_name, points")
-    .eq("id", user.id)
-    .maybeSingle();
-
-  const username =
-    data?.username ||
-    data?.full_name ||
-    user.email;
-
-  document.getElementById("welcomeText").textContent =
-    "Hello, " + username + "! 💗";
-
-  document.getElementById("userPoints").textContent =
-    data?.points ?? 0;
-
-  if (error) {
-    console.error("Profile error:", error.message);
+// ==================================
+// GAMES (existing front-end game flow)
+// ==================================
+function openGame(game) {
+  currentGame = game;
+  gamePoints = 0;
+  document.getElementById("gameArea").style.display = "block";
+  document.querySelector(".game-grid").style.display = "none";
+  document.getElementById("gameTitle").textContent = game === "number-letter" ? "🔢 Number & Letter Scramble" : "🔤 Scramble Letter";
+  document.getElementById("gameScore").textContent = "Points: " + gamePoints.toFixed(2);
+  nextQuestion();
+}
+function nextQuestion() {
+  clearInterval(cooldownTimer);
+  canSubmit = true;
+  const input = document.getElementById("gameAnswer");
+  input.disabled = false; input.value = "";
+  document.getElementById("gameMessage").textContent = "";
+  document.getElementById("gameQuestion").textContent = currentGame === "number-letter" ? generateSequence() : generateScrambledWord();
+}
+function generateSequence() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let sequence = "";
+  for (let i=0;i<7;i++) sequence += chars[Math.floor(Math.random()*chars.length)];
+  correctAnswer = sequence;
+  return "Type this exact combination: " + sequence;
+}
+function generateScrambledWord() {
+  const word = scrambleWords[Math.floor(Math.random()*scrambleWords.length)];
+  let scrambled = word;
+  while (scrambled === word && word.length > 1) scrambled = word.split("").sort(()=>Math.random()-.5).join("");
+  correctAnswer = word;
+  return "Unscramble this word: " + scrambled;
+}
+function submitGameAnswer() {
+  if (!canSubmit) return;
+  const input = document.getElementById("gameAnswer");
+  const answer = input.value.trim().toUpperCase();
+  if (!answer) { document.getElementById("gameMessage").textContent = "Please type your answer first."; return; }
+  canSubmit = false; input.disabled = true;
+  if (answer === correctAnswer) {
+    const randomCents = Math.floor(Math.random()*103)+10;
+    const earned = randomCents/100;
+    gamePoints += earned;
+    document.getElementById("gameMessage").textContent = "✅ Correct! +" + earned.toFixed(2) + " game points!";
+  } else {
+    document.getElementById("gameMessage").textContent = "❌ Incorrect! The correct answer was " + correctAnswer;
   }
+  document.getElementById("gameScore").textContent = "Points: " + gamePoints.toFixed(2);
+  startCooldown();
+}
+function startCooldown() {
+  cooldownSeconds = 20;
+  const msg = document.getElementById("gameMessage");
+  msg.textContent += " Next question in " + cooldownSeconds + " seconds.";
+  cooldownTimer = setInterval(()=>{
+    cooldownSeconds--;
+    if (cooldownSeconds > 0) msg.textContent = msg.textContent.replace(/\d+ seconds\./,cooldownSeconds+" seconds.");
+    else { clearInterval(cooldownTimer); msg.textContent = "🎮 Get ready for the next question!"; nextQuestion(); }
+  },1000);
+}
+function closeGame() {
+  clearInterval(cooldownTimer); canSubmit = false;
+  document.getElementById("gameArea").style.display = "none";
+  document.querySelector(".game-grid").style.display = "grid";
 }
 
-function comingSoon(game) {
-  alert(game + " is coming soon! 💗");
-}
-
-// ==================================
-// CHECK EXISTING LOGIN SESSION
-// ==================================
+// Restore an existing signed-in session on page load.
 async function checkSession() {
-  const { data, error } = await db.auth.getSession();
-
-  if (error) {
-    showMessage(error.message, "red");
-    return;
-  }
-
-  if (data.session) {
-    showDashboard(data.session.user);
-  }
+  const {data,error} = await db.auth.getSession();
+  if (error) { showMessage(error.message,"#ff9aaa"); return; }
+  if (data.session) await showDashboard(data.session.user);
 }
-
 checkSession();
-
 </script>
-    
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 </body>
-  </html>
+</html>
