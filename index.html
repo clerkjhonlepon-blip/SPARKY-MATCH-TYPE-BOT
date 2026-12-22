@@ -1,201 +1,515 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SPARKY MATCH &amp; TYPE BOT</title>
+<title>SPARKY MATCH & TYPE BOT</title>
 <meta name="description" content="SPARKY MATCH & TYPE BOT">
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root{--pink:#f044dc;--purple:#8d35ff;--deep:#10052f}
-*{box-sizing:border-box}
-body{margin:0;min-height:100vh;padding:22px 14px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:#fff;background:radial-gradient(ellipse at 15% 10%,#3d1688 0,transparent 35%),radial-gradient(ellipse at 90% 85%,#5c168d 0,transparent 35%),linear-gradient(135deg,#08051f,#17043e 55%,#08051f);overflow-x:hidden}
-body:before{content:"✦ · ✧ ✦ · ✧ ✦";position:fixed;inset:10px 0 auto;text-align:center;color:#c8a4ff;letter-spacing:18px;opacity:.55;pointer-events:none}
-.container{width:100%;max-width:460px;padding:17px;border:1px solid #a94cff;border-radius:27px;background:linear-gradient(145deg,rgba(29,9,72,.96),rgba(11,5,39,.97));box-shadow:0 0 18px #a52dff,0 0 48px #7023c866;position:relative;overflow:hidden}
-.hero{width:100%;height:clamp(125px,34vw,190px);border-radius:18px;border:1px solid #b85aff;overflow:hidden;margin-bottom:17px;background:#17063e}
-.hero img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
-.logo{text-align:center;font-size:34px;margin:4px 0}
-h1{text-align:center;font-size:21px;color:#fff;text-shadow:0 0 12px #d34cff}
-.subtitle{text-align:center;color:#d8c0ff;font-size:13px;margin:7px 0 20px}
-.tabs{display:flex;gap:9px;margin-bottom:17px}
-.tabs button{flex:1;padding:12px;border:1px solid #b85aff;border-radius:12px;background:#291052;color:#e8d8ff;font-weight:800}
-.tabs button.active{background:linear-gradient(100deg,#f044dc,#8d35ff);color:white}
-input{width:100%;padding:14px;margin:8px 0;border:1px solid #d6a7ff;border-radius:12px;outline:none;font-size:14px;background:#fffaff;color:#291044}
-.main-btn{width:100%;padding:14px;margin-top:13px;background:linear-gradient(100deg,#f044dc,#9b35ff);border:1px solid #f7a8ff;border-radius:13px;color:#fff;font-size:16px;font-weight:bold;cursor:pointer}
-.main-btn:disabled{opacity:.6;cursor:not-allowed}
-.message{text-align:center;font-size:13px;margin-top:14px;overflow-wrap:anywhere;color:#f5dfff}
-.dashboard{display:none;text-align:center}
-.dash-header{display:flex;justify-content:space-between;align-items:center;text-align:left;margin:4px 0 18px;padding:12px;border:1px solid #7133d9;border-radius:16px;background:linear-gradient(110deg,#210954,#351071)}
-.dash-header h2{margin:4px 0}
-.dash-header p{font-size:13px;color:#e0caff;margin:4px 0}
-.dash-header small{color:#d4b2ff;letter-spacing:1px}
-.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#f044dc,#7b35ff);display:grid;place-items:center;font-size:26px;border:2px solid #e4b6ff}
-.points-card{background:linear-gradient(115deg,#e33bd4,#8b39f4 65%,#4d5bff);padding:20px;border-radius:18px;text-align:left;margin-bottom:23px;border:1px solid #f5aaff}
-.points-card h1{font-size:37px;margin:9px 0;text-align:left}
-.points-card p{font-size:12px;margin:0}
-.section-title{margin:20px 0 12px;text-align:left;font-size:17px}
-.game-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-bottom:23px}
-.game-grid button{background:linear-gradient(145deg,#fff,#ead7ff);color:#451078;border:1px solid #e7baff;border-radius:15px;padding:17px 7px;font-size:25px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer}
-.game-grid small{font-size:11px;color:#8050a8}
-.game-grid b{font-size:12px}
-.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:18px}
-.menu-list button{background:linear-gradient(135deg,#fff,#ead7ff);color:#4b167d;border:1px solid #e5b6ff;padding:14px 10px;border-radius:12px;text-align:left;font-weight:bold;cursor:pointer;font-size:13px}
-.logout{background:linear-gradient(100deg,#32105e,#211047);border:1px solid #b96bff;color:#f5eaff}
-#gameArea{padding:15px;margin:12px 0 20px;border:1px solid #9f55ff;border-radius:16px;background:#1b0a45}
-#gameArea h2{overflow-wrap:anywhere;color:#fff;font-size:19px}
-#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:11px;background:linear-gradient(100deg,#f044dc,#8d35ff);color:white;font-weight:bold;cursor:pointer}
-#gameArea button:disabled{opacity:.5;cursor:not-allowed}
-#gameArea #gameMessage{font-size:13px;color:#f4d9ff;overflow-wrap:anywhere}
-#gameScore{font-size:14px;color:#d9b5ff}
-.admin-member{background:#291052;border:1px solid #9f55ff;border-radius:12px;padding:12px;margin:10px 0;text-align:left;overflow-wrap:anywhere}
-.admin-member button{padding:9px;margin:5px 5px 0 0;border:0;border-radius:8px;color:white;background:#8d35ff;font-weight:bold}
-.admin-member button.reject{background:#b52e65}
-.hidden{display:none!important}
-@media(max-width:380px){.container{padding:12px}.hero{height:120px}}
-   
+:root {
+  --pink:#f044dc;
+  --purple:#8d35ff;
+  --deep:#10052f;
+}
+
+* { box-sizing:border-box; }
+
+body {
+  margin:0;
+  min-height:100vh;
+  padding:22px 14px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-family:Arial,sans-serif;
+  color:white;
+  background:
+    radial-gradient(ellipse at 15% 10%,#3d1688 0,transparent 35%),
+    radial-gradient(ellipse at 90% 85%,#5c168d 0,transparent 35%),
+    linear-gradient(135deg,#08051f,#17043e 55%,#08051f);
+  overflow-x:hidden;
+}
+
+.container {
+  width:100%;
+  max-width:460px;
+  padding:17px;
+  border:1px solid #a94cff;
+  border-radius:27px;
+  background:linear-gradient(145deg,rgba(29,9,72,.96),rgba(11,5,39,.97));
+  box-shadow:0 0 18px #a52dff,0 0 48px #7023c866;
+}
+
+.hero {
+  width:100%;
+  height:clamp(125px,34vw,190px);
+  border-radius:18px;
+  border:1px solid #b85aff;
+  overflow:hidden;
+  margin-bottom:17px;
+  background:#17063e;
+}
+
+.hero img {
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+.logo {
+  text-align:center;
+  font-size:34px;
+  margin:4px 0;
+}
+
+h1 {
+  text-align:center;
+  font-size:21px;
+  color:white;
+}
+
+.subtitle {
+  text-align:center;
+  color:#d8c0ff;
+  font-size:13px;
+  margin:7px 0 20px;
+}
+
+.tabs {
+  display:flex;
+  gap:9px;
+  margin-bottom:17px;
+}
+
+.tabs button {
+  flex:1;
+  padding:12px;
+  border:1px solid #b85aff;
+  border-radius:12px;
+  background:#291052;
+  color:#e8d8ff;
+  font-weight:800;
+}
+
+.tabs button.active {
+  background:linear-gradient(100deg,var(--pink),var(--purple));
+  color:white;
+}
+
+input,select {
+  width:100%;
+  padding:14px;
+  margin:8px 0;
+  border:1px solid #d6a7ff;
+  border-radius:12px;
+  outline:none;
+  font-size:14px;
+  background:#fffaff;
+  color:#291044;
+}
+
+.main-btn {
+  width:100%;
+  padding:14px;
+  margin-top:13px;
+  background:linear-gradient(100deg,var(--pink),#9b35ff);
+  border:1px solid #f7a8ff;
+  border-radius:13px;
+  color:white;
+  font-size:15px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.main-btn:disabled {
+  opacity:.6;
+  cursor:not-allowed;
+}
+
+.message {
+  text-align:center;
+  font-size:13px;
+  margin-top:14px;
+  overflow-wrap:anywhere;
+  color:#f5dfff;
+}
+
+.dashboard {
+  display:none;
+  text-align:center;
+}
+
+.dash-header {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  text-align:left;
+  margin:4px 0 18px;
+  padding:12px;
+  border:1px solid #7133d9;
+  border-radius:16px;
+  background:linear-gradient(110deg,#210954,#351071);
+}
+
+.dash-header h2 { margin:4px 0; }
+
+.dash-header p {
+  font-size:13px;
+  color:#e0caff;
+  margin:4px 0;
+}
+
+.dash-header small {
+  color:#d4b2ff;
+  letter-spacing:1px;
+}
+
+.avatar {
+  width:52px;
+  height:52px;
+  border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),#7b35ff);
+  display:grid;
+  place-items:center;
+  font-size:26px;
+  border:2px solid #e4b6ff;
+}
+
+.points-card {
+  background:linear-gradient(115deg,#e33bd4,#8b39f4 65%,#4d5bff);
+  padding:20px;
+  border-radius:18px;
+  text-align:left;
+  margin-bottom:23px;
+  border:1px solid #f5aaff;
+}
+
+.points-card h1 {
+  font-size:37px;
+  margin:9px 0;
+  text-align:left;
+}
+
+.points-card p {
+  font-size:12px;
+  margin:0;
+}
+
+.section-title {
+  margin:20px 0 12px;
+  text-align:left;
+  font-size:17px;
+}
+
+.game-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:11px;
+  margin-bottom:23px;
+}
+
+.game-grid button {
+  background:linear-gradient(145deg,#fff,#ead7ff);
+  color:#451078;
+  border:1px solid #e7baff;
+  border-radius:15px;
+  padding:17px 7px;
+  font-size:25px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+}
+
+.game-grid small {
+  font-size:11px;
+  color:#8050a8;
+}
+
+.game-grid b { font-size:12px; }
+
+.menu-list {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-bottom:18px;
+}
+
+.menu-list button {
+  background:linear-gradient(135deg,#fff,#ead7ff);
+  color:#4b167d;
+  border:1px solid #e5b6ff;
+  padding:14px 10px;
+  border-radius:12px;
+  text-align:left;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.logout {
+  background:linear-gradient(100deg,#32105e,#211047);
+  border:1px solid #b96bff;
+  color:#f5eaff;
+}
+
+#gameArea {
+  padding:15px;
+  margin:12px 0 20px;
+  border:1px solid #9f55ff;
+  border-radius:16px;
+  background:#1b0a45;
+}
+
+#gameArea h2 {
+  overflow-wrap:anywhere;
+  color:white;
+  font-size:19px;
+}
+
+#gameArea button {
+  width:100%;
+  padding:12px;
+  margin-top:9px;
+  border:0;
+  border-radius:11px;
+  background:linear-gradient(100deg,var(--pink),var(--purple));
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+#gameArea button:disabled {
+  opacity:.5;
+  cursor:not-allowed;
+}
+
+#gameMessage {
+  font-size:13px;
+  color:#f4d9ff;
+  overflow-wrap:anywhere;
+}
+
+#gameScore {
+  font-size:14px;
+  color:#d9b5ff;
+}
+
+.admin-member {
+  background:#291052;
+  border:1px solid #9f55ff;
+  border-radius:12px;
+  padding:12px;
+  margin:10px 0;
+  text-align:left;
+  overflow-wrap:anywhere;
+}
+
+.admin-member button {
+  padding:9px;
+  margin:5px 5px 0 0;
+  border:0;
+  border-radius:8px;
+  color:white;
+  background:#8d35ff;
+  font-weight:bold;
+}
+
+.admin-member button.reject { background:#b52e65; }
+
+.hidden { display:none!important; }
+
+/* CASH OUT */
+
 .cashout-page {
-  display: none;
-  min-height: 100vh;
-  padding: 22px 16px;
-  background: #fff5fc;
-  font-family: Arial, sans-serif;
+  display:none;
+  width:100%;
+  max-width:460px;
+  min-height:100vh;
+  padding:22px 16px;
+  background:#fff5fc;
+  color:#54245f;
+  border-radius:20px;
 }
 
 .cashout-header {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  margin-bottom: 25px;
+  display:flex;
+  align-items:center;
+  gap:14px;
+  margin-bottom:25px;
 }
 
 .cashout-header h2 {
-  color: #8527a8;
-  margin: 0;
-  font-size: 25px;
+  color:#8527a8;
+  margin:0;
+  font-size:25px;
 }
 
 .cashout-header p {
-  color: #987b9e;
-  margin: 5px 0 0;
-  font-size: 12px;
+  color:#987b9e;
+  margin:5px 0 0;
+  font-size:12px;
 }
 
 .back-btn {
-  width: 42px;
-  height: 42px;
-  border: none;
-  border-radius: 14px;
-  background: white;
-  color: #8527a8;
-  font-size: 24px;
+  width:42px;
+  height:42px;
+  border:none;
+  border-radius:14px;
+  background:#f1e3f5;
+  color:#8527a8;
+  font-size:24px;
 }
 
 .cashout-balance {
-  background: linear-gradient(135deg, #a72ed0, #ed68b7);
-  padding: 25px;
-  border-radius: 23px;
-  color: white;
-  margin-bottom: 25px;
-  box-shadow: 0 9px 22px #dba5e6;
+  background:linear-gradient(135deg,#a72ed0,#ed68b7);
+  padding:25px;
+  border-radius:23px;
+  color:white;
+  margin-bottom:25px;
+  box-shadow:0 9px 22px #dba5e6;
 }
 
 .cashout-balance p {
-  font-size: 12px;
-  letter-spacing: 1px;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 .cashout-balance h1 {
-  font-size: 35px;
-  margin: 12px 0;
-}
-
-.cashout-balance span {
-  font-size: 12px;
-  opacity: .9;
+  font-size:35px;
+  margin:12px 0;
+  text-align:left;
 }
 
 .cashout-form {
-  background: white;
-  padding: 22px;
-  border-radius: 22px;
-  box-shadow: 0 5px 20px #ead9ed;
+  background:white;
+  padding:22px;
+  border-radius:22px;
+  box-shadow:0 5px 20px #ead9ed;
 }
 
 .cashout-form h3 {
-  color: #8527a8;
-  margin-top: 0;
-  margin-bottom: 22px;
+  color:#8527a8;
+  margin-top:0;
 }
 
 .cashout-form label {
-  display: block;
-  color: #67436f;
-  font-size: 13px;
-  font-weight: bold;
-  margin: 16px 0 8px;
-}
-
-.cashout-form input,
-.cashout-form select {
-  width: 100%;
-  box-sizing: border-box;
-  padding: 14px;
-  border: 1px solid #ead8ef;
-  border-radius: 12px;
-  background: #fffaff;
-  outline: none;
-  font-size: 14px;
+  display:block;
+  color:#67436f;
+  font-size:13px;
+  font-weight:bold;
+  margin:16px 0 8px;
 }
 
 .amount-box {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  background: #fffaff;
-  border: 1px solid #ead8ef;
-  border-radius: 12px;
-  padding-left: 13px;
-  color: #a32bc0;
-  font-weight: bold;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  background:#fffaff;
+  border:1px solid #ead8ef;
+  border-radius:12px;
+  padding-left:13px;
+  color:#a32bc0;
+  font-weight:bold;
 }
 
 .amount-box input {
-  border: none;
-  background: transparent;
+  border:none;
+  background:transparent;
 }
 
 .cashout-submit {
-  width: 100%;
-  margin-top: 25px;
-  padding: 16px;
-  border: none;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #a72ed0, #ed68b7);
-  color: white;
-  font-weight: bold;
-  font-size: 14px;
+  width:100%;
+  margin-top:20px;
+  padding:16px;
+  border:none;
+  border-radius:14px;
+  background:linear-gradient(135deg,#a72ed0,#ed68b7);
+  color:white;
+  font-weight:bold;
 }
 
 .cashout-note {
-  text-align: center;
-  color: #987b9e;
-  font-size: 11px;
-  margin-top: 16px;
+  text-align:center;
+  color:#987b9e;
+  font-size:11px;
+  margin-top:16px;
+}
+
+.cashout-result {
+  display:none;
+  background:#f4e7ff;
+  padding:13px;
+  border-radius:12px;
+  margin-top:15px;
+  color:#68228b;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+/* ACCOUNT PAGES */
+
+.feature-page {
+  display:none;
+  width:100%;
+  max-width:460px;
+  min-height:300px;
+  padding:22px;
+  border:1px solid #b85aff;
+  border-radius:22px;
+  background:linear-gradient(145deg,#291052,#10052f);
+  color:white;
+}
+
+.feature-page h2 { color:#f3baff; }
+
+.feature-card {
+  background:#351071;
+  border:1px solid #9f55ff;
+  border-radius:13px;
+  padding:14px;
+  margin:10px 0;
+  text-align:left;
+  font-size:13px;
+  overflow-wrap:anywhere;
+}
+
+.feature-back {
+  background:#ead7ff;
+  color:#451078;
+  border:0;
+  border-radius:10px;
+  padding:11px 15px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+@media(max-width:380px) {
+  .container { padding:12px; }
+  .hero { height:120px; }
 }
 </style>
 </head>
 
 <body>
-<div class="container">
+
+<!-- MAIN APP -->
+
+<div class="container" id="mainContainer">
 
 <div class="hero">
 <img src="smtb-banner.png" alt="SMTB banner">
 </div>
 
 <section id="authSection">
+
 <div class="logo">💜</div>
-<h1>SPARKY MATCH &amp; TYPE BOT</h1>
+<h1>SPARKY MATCH & TYPE BOT</h1>
 <p class="subtitle">PLAY • MATCH • TYPE • EARN POINTS</p>
 
 <div class="tabs">
@@ -204,17 +518,27 @@ input{width:100%;padding:14px;margin:8px 0;border:1px solid #d6a7ff;border-radiu
 </div>
 
 <form id="authForm">
+
 <div id="nameFields" class="hidden">
 <input id="fullname" type="text" placeholder="Full Name" maxlength="60">
 <input id="username" type="text" placeholder="Username" minlength="3" maxlength="20">
 </div>
+
 <input id="email" type="email" placeholder="Email Address" required>
-<input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+
+<input id="password" type="password"
+placeholder="Password (minimum 8 characters)"
+minlength="8" required>
+
 <button id="submitBtn" class="main-btn" type="submit">LOGIN</button>
+
 </form>
 
 <p id="message" class="message" aria-live="polite"></p>
+
 </section>
+
+<!-- DASHBOARD -->
 
 <section id="dashboard" class="dashboard">
 
@@ -233,28 +557,45 @@ input{width:100%;padding:14px;margin:8px 0;border:1px solid #d6a7ff;border-radiu
 <p>✨ Keep playing and collecting points!</p>
 </div>
 
+<!-- ADMIN -->
+
 <div id="adminPanel" class="hidden">
+
 <h3 class="section-title">🔐 ADMIN CONTROL PANEL</h3>
+
 <div class="points-card">
 <h3>👑 Super Admin</h3>
 <p>Manage SMTB member registrations</p>
-<button type="button" class="main-btn" onclick="loadAdminMembers()">🔄 REFRESH MEMBERS</button>
+<button type="button" class="main-btn" onclick="loadAdminMembers()">
+🔄 REFRESH MEMBERS
+</button>
 </div>
+
 <div id="adminMembers">Press refresh to load members.</div>
+
 </div>
+
+<!-- GAMES -->
 
 <h3 class="section-title">🎮 Choose Your Game</h3>
 
 <div class="game-grid">
+
 <button type="button" onclick="openGame('number-letter')">
-🔢<b>Number &amp; Letter</b><small>Scramble Game</small>
+🔢
+<b>Number & Letter</b>
+<small>Scramble Game</small>
 </button>
+
 <button type="button" onclick="openGame('scramble-letter')">
-🔤<b>Scramble Letter</b><small>Word Challenge</small>
+🔤
+<b>Scramble Letter</b>
+<small>Word Challenge</small>
 </button>
+
 </div>
 
-<div id="gameArea" style="display:none;">
+<div id="gameArea" style="display:none">
 
 <h3 id="gameTitle">🎮 Game</h3>
 
@@ -262,7 +603,8 @@ input{width:100%;padding:14px;margin:8px 0;border:1px solid #d6a7ff;border-radiu
 
 <h2 id="gameQuestion">Loading question...</h2>
 
-<input id="gameAnswer" type="text" placeholder="Type your answer" autocomplete="off">
+<input id="gameAnswer" type="text"
+placeholder="Type your answer" autocomplete="off">
 
 <button type="button" id="answerBtn" onclick="submitGameAnswer()">
 SUBMIT ANSWER
@@ -275,42 +617,130 @@ SUBMIT ANSWER
 
 </div>
 
+<!-- ACCOUNT MENU -->
+
 <h3 class="section-title">👤 Account Menu</h3>
 
 <div class="menu-list">
-<button type="button" onclick="comingSoon('My Profile')">👤 My Profile</button>
-<button type="button" onclick="comingSoon('Scores & History')">🏆 Scores &amp; History</button>
+
+<button type="button" onclick="openProfile()">👤 My Profile</button>
+
+<button type="button" onclick="openHistory()">🏆 Scores & History</button>
+
 <button type="button" onclick="comingSoon('Cash In')">💰 Cash In</button>
+
 <button type="button" onclick="openCashOut()">💸 Cash Out</button>
+
 </div>
 
-<button type="button" class="main-btn logout" onclick="logout()">LOG OUT</button>
+<button type="button" class="main-btn logout" onclick="logout()">
+LOG OUT
+</button>
 
 </section>
 </div>
-   
-  
+
+<!-- CASH OUT PAGE -->
+
+<section id="cashOutSection" class="cashout-page">
+
+<div class="cashout-header">
+
+<button type="button" onclick="closeCashOut()" class="back-btn">←</button>
+
+<div>
+<h2>Cash Out 💸</h2>
+<p>SMTB Rewards Wallet</p>
+</div>
+
+</div>
+
+<div class="cashout-balance">
+<p>AVAILABLE BALANCE</p>
+<h1 id="cashOutBalance">₱0.00</h1>
+<span>SMTB Rewards Wallet 💜</span>
+</div>
+
+<div class="cashout-form">
+
+<h3>Withdrawal Details</h3>
+
+<label>Amount to withdraw</label>
+
+<div class="amount-box">
+<span>₱</span>
+<input type="number" id="cashOutAmount"
+placeholder="0.00" min="0.01" step="0.01">
+</div>
+
+<label>Payment Method</label>
+
+<select id="cashOutMethod">
+<option value="">Choose payment method</option>
+<option value="GCash">GCash</option>
+<option value="Maya">Maya</option>
+</select>
+
+<label>Account Name</label>
+<input type="text" id="cashOutName" placeholder="Full name">
+
+<label>Account Number</label>
+<input type="text" id="cashOutNumber"
+placeholder="Mobile number">
+
+<button type="button" class="cashout-submit" onclick="submitCashOut()">
+💸 PREVIEW CASH-OUT REQUEST
+</button>
+
+<div id="cashOutResult" class="cashout-result"></div>
+
+<p class="cashout-note">
+Preview only. This page does not transfer money or deduct points.
+</p>
+
+</div>
+
+</section>
+
+<!-- PROFILE PAGE -->
+
+<section id="profileSection" class="feature-page">
+
+<button class="feature-back" onclick="backToDashboard()">← BACK</button>
+
+<h2>👤 MY PROFILE</h2>
+
+<div id="profileDetails">Loading profile...</div>
+
+</section>
+
+<!-- HISTORY PAGE -->
+
+<section id="historySection" class="feature-page">
+
+<button class="feature-back" onclick="backToDashboard()">← BACK</button>
+
+<h2>🏆 SCORES & HISTORY</h2>
+
+<div id="historyDetails">Loading game history...</div>
+
+</section>
+
 <script>
-    
-function openCashOut() {
-    document.getElementById("cashOutSection").style.display = "block";
-}
 
-function closeCashOut() {
-    document.getElementById("cashOutSection").style.display = "none";
-}
-
-function submitCashOut() {
-    alert("Cash-out database connection is not yet ready.");
-}
-
-// ==================================
+// ======================================
 // SUPABASE CONFIGURATION
-// ==================================
+// ======================================
 
-const SUPABASE_URL = "https://xrombxhmvgfphgvetekv.supabase.co";
+const SUPABASE_URL =
+"https://xrombxhmvgfphgvetekv.supabase.co";
 
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
+const SUPABASE_KEY =
+"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJIUzI1NiIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2IiwicmVmIjoieHJvbWJ4aG12Z2ZwaGd2ZXRlayIsInJvbGUiOiJhbm9uIiwiaWF0IjoxNzk2NTU5NzIwLCJleHAiOjIxMTIxMzU3MjB9.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
+
+// IMPORTANT:
+// Use your existing working Supabase anon/publishable key.
+// Never put a service_role key in website HTML.
 
 const db = window.supabase.createClient(
 SUPABASE_URL,
@@ -328,72 +758,104 @@ let cooldownTimer = null;
 let cooldownSeconds = 20;
 let canSubmit = false;
 let submitting = false;
+let currentBalance = 0;
 
-// ==================================
+// ======================================
 // GENERAL FUNCTIONS
-// ==================================
+// ======================================
 
-function showMessage(text,color="#f5dfff"){
-const msg=document.getElementById("message");
-msg.textContent=text;
-msg.style.color=color;
+function el(id) {
+return document.getElementById(id);
 }
 
-function comingSoon(feature){
-alert(feature+" feature is coming soon!");
+function showMessage(text,color="#f5dfff") {
+el("message").textContent = text;
+el("message").style.color = color;
 }
 
-function showLogin(){
-currentMode="login";
-document.getElementById("nameFields").classList.add("hidden");
-document.getElementById("loginTab").classList.add("active");
-document.getElementById("registerTab").classList.remove("active");
-document.getElementById("submitBtn").textContent="LOGIN";
-document.getElementById("password").autocomplete="current-password";
+function comingSoon(feature) {
+alert(feature + " feature is coming soon!");
+}
+
+function formatMoney(value) {
+return "₱" + Number(value || 0).toFixed(2);
+}
+
+// ======================================
+// AUTH TABS
+// ======================================
+
+function showLogin() {
+
+currentMode = "login";
+
+el("nameFields").classList.add("hidden");
+
+el("loginTab").classList.add("active");
+el("registerTab").classList.remove("active");
+
+el("submitBtn").textContent = "LOGIN";
+
+el("password").autocomplete = "current-password";
+
 showMessage("");
+
 }
 
-function showRegister(){
-currentMode="register";
-document.getElementById("nameFields").classList.remove("hidden");
-document.getElementById("registerTab").classList.add("active");
-document.getElementById("loginTab").classList.remove("active");
-document.getElementById("submitBtn").textContent="CREATE ACCOUNT";
-document.getElementById("password").autocomplete="new-password";
+function showRegister() {
+
+currentMode = "register";
+
+el("nameFields").classList.remove("hidden");
+
+el("registerTab").classList.add("active");
+el("loginTab").classList.remove("active");
+
+el("submitBtn").textContent = "CREATE ACCOUNT";
+
+el("password").autocomplete = "new-password";
+
 showMessage("");
+
 }
 
-// ==================================
+// ======================================
 // LOGIN AND REGISTER
-// ==================================
+// ======================================
 
-document.getElementById("authForm").addEventListener("submit",async function(e){
+el("authForm").addEventListener("submit",async function(e) {
 
 e.preventDefault();
 
-const btn=document.getElementById("submitBtn");
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+const btn = el("submitBtn");
 
-btn.disabled=true;
+const email = el("email").value.trim();
+const password = el("password").value;
+
+btn.disabled = true;
+
 showMessage("Please wait...");
 
-try{
+try {
 
-if(currentMode==="register"){
+if(currentMode === "register") {
 
-const fullname=document.getElementById("fullname").value.trim();
-const username=document.getElementById("username").value.trim();
+const fullname = el("fullname").value.trim();
+const username = el("username").value.trim();
 
-if(!fullname||!username){
+if(!fullname || !username) {
 throw new Error("Please complete your name and username.");
 }
 
-if(username.length<3||username.length>20||!/^[a-zA-Z0-9_]+$/.test(username)){
+if(
+username.length < 3 ||
+username.length > 20 ||
+!/^[a-zA-Z0-9_]+$/.test(username)
+) {
 throw new Error("Username must be 3–20 characters and use only letters, numbers, or underscores.");
 }
 
-const {data,error}=await db.auth.signUp({
+const {data,error} = await db.auth.signUp({
 email,
 password,
 options:{
@@ -404,231 +866,302 @@ username:username
 }
 });
 
-if(error)throw error;
+if(error) throw error;
 
-if(data.session&&data.user){
+if(data.session && data.user) {
+
 await showDashboard(data.user);
-}else{
-showMessage("Registration successful! Check your email to verify your account. Your account will need admin approval.","#8ff0b0");
+
+} else {
+
+showMessage(
+"Registration successful! Check your email to verify your account. Your account will need admin approval.",
+"#8ff0b0"
+);
+
 }
 
-}else{
+} else {
 
-const {data,error}=await db.auth.signInWithPassword({
+const {data,error} = await db.auth.signInWithPassword({
 email,
 password
 });
 
-if(error)throw error;
+if(error) throw error;
 
 await showDashboard(data.user);
 
 }
 
-}catch(error){
+} catch(error) {
 
-showMessage(error.message||"Something went wrong.","#ff9aaa");
+showMessage(error.message || "Something went wrong.","#ff9aaa");
 
-}finally{
+} finally {
 
-btn.disabled=false;
+btn.disabled = false;
 
 }
 
 });
 
-// ==================================
-// DASHBOARD
-// ==================================
+// ======================================
+// REFRESH POINTS
+// ======================================
 
-async function refreshUserPoints(){  
+async function refreshUserPoints() {
 
-async function updateCashOutBalance() {
-    const { data: { user }, error: authError } =
-        await db.auth.getUser();
+const {data:sessionData,error:sessionError} =
+await db.auth.getSession();
 
-    if (authError || !user) return;
+if(sessionError) throw sessionError;
 
-    const { data, error } = await db
-        .from("profiles")
-        .select("points")
-        .eq("id", user.id)
-        .single();
+const user = sessionData?.session?.user;
 
-    if (error) {
-        console.error("Balance error:", error);
-        return;
-    }
+if(!user) return;
 
-    const balance = Number(data.points || 0);
-
-    document.getElementById("cashOutBalance").textContent =
-        "₱" + balance.toFixed(2);
-}
-
-const {data:sessionData}=await db.auth.getSession();
-const user=sessionData?.session?.user;
-
-if(!user)return;
-
-const {data,error}=await db
+const {data,error} = await db
 .from("profiles")
 .select("points")
 .eq("id",user.id)
 .single();
 
-if(error)throw error;
+if(error) throw error;
 
-document.getElementById("userPoints").textContent=
-"₱"+Number(data.points||0).toFixed(2);
+currentBalance = Number(data.points || 0);
+
+el("userPoints").textContent = formatMoney(currentBalance);
+
+el("cashOutBalance").textContent = formatMoney(currentBalance);
 
 }
 
-async function showDashboard(user){
+// ======================================
+// CASH OUT BALANCE
+// ======================================
 
-const authSection=document.getElementById("authSection");
-const dashboard=document.getElementById("dashboard");
-const adminPanel=document.getElementById("adminPanel");
+async function updateCashOutBalance() {
 
-dashboard.style.display="none";
-authSection.style.display="block";
-adminPanel.classList.add("hidden");
+const {data:sessionData,error:sessionError} =
+await db.auth.getSession();
+
+if(sessionError) throw sessionError;
+
+const user = sessionData?.session?.user;
+
+if(!user) throw new Error("Please log in again.");
+
+const {data,error} = await db
+.from("profiles")
+.select("points")
+.eq("id",user.id)
+.single();
+
+if(error) throw error;
+
+currentBalance = Number(data.points || 0);
+
+el("cashOutBalance").textContent =
+formatMoney(currentBalance);
+
+}
+
+// ======================================
+// DASHBOARD
+// ======================================
+
+async function showDashboard(user) {
+
+el("dashboard").style.display = "none";
+el("authSection").style.display = "block";
+
+el("adminPanel").classList.add("hidden");
 
 showMessage("Checking account approval...");
 
-try{
+try {
 
-const {data,error}=await db
+const {data,error} = await db
 .from("profiles")
 .select("username,full_name,points,status")
 .eq("id",user.id)
 .maybeSingle();
 
-if(error)throw error;
+if(error) throw error;
 
-if(!data){
+if(!data) {
 throw new Error("Profile not found. Please contact the admin.");
 }
 
-const status=(data.status||"pending").toLowerCase();
+const status = (data.status || "pending").toLowerCase();
 
-if(status!=="approved"){
+if(status !== "approved") {
 
 await db.auth.signOut();
 
-if(status==="pending"){
-showMessage("⏳ Your account is waiting for admin approval.","#ffd477");
-}else if(status==="rejected"){
-showMessage("❌ Your registration was rejected. Please contact the admin.","#ff9aaa");
-}else{
+if(status === "pending") {
+
+showMessage(
+"⏳ Your account is waiting for admin approval.",
+"#ffd477"
+);
+
+} else if(status === "rejected") {
+
+showMessage(
+"❌ Your registration was rejected. Please contact the admin.",
+"#ff9aaa"
+);
+
+} else {
+
 showMessage("Account status is not valid.","#ff9aaa");
+
 }
 
 return;
+
 }
 
-const username=data.username||data.full_name||user.email||"User";
+const username =
+data.username ||
+data.full_name ||
+user.email ||
+"User";
 
-document.getElementById("welcomeText").textContent=
-"Hello, "+username+"! 💗";
+el("welcomeText").textContent =
+"Hello, " + username + "! 💗";
 
-document.getElementById("userPoints").textContent=
-"₱"+Number(data.points||0).toFixed(2);
+currentBalance = Number(data.points || 0);
 
-if(user.id===ADMIN_ID){
-adminPanel.classList.remove("hidden");
+el("userPoints").textContent = formatMoney(currentBalance);
+
+if(user.id === ADMIN_ID) {
+
+el("adminPanel").classList.remove("hidden");
+
 }
 
 showMessage("");
 
-authSection.style.display="none";
-dashboard.style.display="block";
+el("authSection").style.display = "none";
+el("dashboard").style.display = "block";
 
-if(user.id===ADMIN_ID){
+if(user.id === ADMIN_ID) {
 await loadAdminMembers();
 }
 
-}catch(error){
+} catch(error) {
 
 await db.auth.signOut();
 
-dashboard.style.display="none";
-authSection.style.display="block";
+el("dashboard").style.display = "none";
+el("authSection").style.display = "block";
 
-showMessage(error.message||"Unable to verify account approval.","#ff9aaa");
+showMessage(
+error.message || "Unable to verify account approval.",
+"#ff9aaa"
+);
 
 }
 
 }
 
-
-// ==================================
+// ======================================
 // ADMIN MEMBER LIST
-// ==================================
+// ======================================
 
-async function loadAdminMembers(){
+async function loadAdminMembers() {
 
-const container=document.getElementById("adminMembers");
+const container = el("adminMembers");
 
-const {data:sessionData,error:sessionError}=await db.auth.getSession();
-const currentUser=sessionData?.session?.user;
+const {data:sessionData,error:sessionError} =
+await db.auth.getSession();
 
-if(sessionError||!currentUser||currentUser.id!==ADMIN_ID){
-container.textContent="Unauthorized access.";
+const currentUser = sessionData?.session?.user;
+
+if(
+sessionError ||
+!currentUser ||
+currentUser.id !== ADMIN_ID
+) {
+
+container.textContent = "Unauthorized access.";
+
 return;
+
 }
 
-container.textContent="Loading members...";
+container.textContent = "Loading members...";
 
-try{
+try {
 
-const {data,error}=await db.rpc("admin_list_members");
+const {data,error} = await db.rpc("admin_list_members");
 
-if(error)throw error;
+if(error) throw error;
 
-if(!data||data.length===0){
-container.textContent="No registered members found.";
+if(!data || data.length === 0) {
+
+container.textContent = "No registered members found.";
+
 return;
+
 }
 
-container.innerHTML="";
+container.innerHTML = "";
 
-data.forEach(member=>{
+data.forEach(member => {
 
-const card=document.createElement("div");
-card.className="admin-member";
+const card = document.createElement("div");
 
-const name=document.createElement("strong");
-name.textContent=member.username||member.full_name||"Member";
+card.className = "admin-member";
 
-const details=document.createElement("div");
-details.style.fontSize="12px";
-details.style.lineHeight="1.8";
-details.style.marginTop="8px";
+const name = document.createElement("strong");
 
-const status=(member.status||"pending").toLowerCase();
+name.textContent =
+member.username ||
+member.full_name ||
+"Member";
 
-details.textContent=
-"Full Name: "+(member.full_name||"Not provided")+
-"\nReferral Code: "+(member.referral_code||"None")+
-"\nUpline: "+(member.upline_username||"No upline")+
-"\nStatus: "+status.toUpperCase();
+const details = document.createElement("div");
 
-details.style.whiteSpace="pre-line";
+details.style.fontSize = "12px";
+details.style.lineHeight = "1.8";
+details.style.marginTop = "8px";
+
+const status = (member.status || "pending").toLowerCase();
+
+details.textContent =
+"Full Name: " + (member.full_name || "Not provided") +
+"\nReferral Code: " + (member.referral_code || "None") +
+"\nUpline: " + (member.upline_username || "No upline") +
+"\nStatus: " + status.toUpperCase();
+
+details.style.whiteSpace = "pre-line";
 
 card.appendChild(name);
 card.appendChild(details);
 
-if(member.member_id!==ADMIN_ID&&status==="pending"){
+if(
+member.member_id !== ADMIN_ID &&
+status === "pending"
+) {
 
-const approveBtn=document.createElement("button");
-approveBtn.textContent="APPROVE";
-approveBtn.onclick=()=>updateMemberStatus(member.member_id,"approved");
+const approveBtn = document.createElement("button");
 
-const rejectBtn=document.createElement("button");
-rejectBtn.textContent="REJECT";
-rejectBtn.className="reject";
-rejectBtn.onclick=()=>updateMemberStatus(member.member_id,"rejected");
+approveBtn.textContent = "APPROVE";
+
+approveBtn.onclick = () =>
+updateMemberStatus(member.member_id,"approved");
+
+const rejectBtn = document.createElement("button");
+
+rejectBtn.textContent = "REJECT";
+rejectBtn.className = "reject";
+
+rejectBtn.onclick = () =>
+updateMemberStatus(member.member_id,"rejected");
 
 card.appendChild(approveBtn);
 card.appendChild(rejectBtn);
@@ -639,126 +1172,157 @@ container.appendChild(card);
 
 });
 
-}catch(error){
+} catch(error) {
 
 console.error(error);
-container.textContent="Unable to load members: "+error.message;
+
+container.textContent =
+"Unable to load members: " + error.message;
 
 }
 
 }
 
-// ==================================
+// ======================================
 // APPROVE / REJECT MEMBER
-// ==================================
+// ======================================
 
-async function updateMemberStatus(memberId,status){
+async function updateMemberStatus(memberId,status) {
 
-const {data:sessionData}=await db.auth.getSession();
-const currentUser=sessionData?.session?.user;
+const {data:sessionData} = await db.auth.getSession();
 
-if(!currentUser||currentUser.id!==ADMIN_ID){
+const currentUser = sessionData?.session?.user;
+
+if(!currentUser || currentUser.id !== ADMIN_ID) {
+
 alert("Unauthorized.");
+
 return;
+
 }
 
-if(!["approved","rejected"].includes(status)){
+if(!["approved","rejected"].includes(status)) {
+
 alert("Invalid member status.");
+
+return;
+
+}
+
+if(!confirm("Are you sure you want to " + status + " this member?")) {
 return;
 }
 
-if(!confirm("Are you sure you want to "+status+" this member?"))return;
+try {
 
-try{
-
-const {error}=await db.rpc("admin_set_member_status",{
+const {error} = await db.rpc("admin_set_member_status",{
 p_member_id:memberId,
 p_status:status
 });
 
-if(error)throw error;
+if(error) throw error;
 
 alert("Member status successfully updated!");
 
 await loadAdminMembers();
 
-}catch(error){
+} catch(error) {
 
-alert("Unable to update member: "+error.message);
-
-}
+alert("Unable to update member: " + error.message);
 
 }
 
-// ==================================
-// SECURE SMTB GAME SYSTEM
-// ==================================
+}
 
-function clearGameTimer(){
-if(cooldownTimer){
+// ======================================
+// GAME TIMER
+// ======================================
+
+function clearGameTimer() {
+
+if(cooldownTimer) {
+
 clearInterval(cooldownTimer);
-cooldownTimer=null;
-}
-}
 
-function setGameMessage(message){
-document.getElementById("gameMessage").textContent=message;
-}
-
-function setQuestionDisplay(prompt){
-document.getElementById("gameQuestion").textContent=prompt||"Question unavailable.";
-}
-
-function updateGameProgress(questionNumber,total,correct){
-
-currentQuestionNumber=Number(questionNumber||0);
-correctCount=Number(correct||0);
-
-document.getElementById("questionProgress").textContent=
-"Question "+currentQuestionNumber+"/"+total;
-
-document.getElementById("gameScore").textContent=
-"Correct: "+correctCount+"/"+total;
+cooldownTimer = null;
 
 }
 
-function lockAnswer(){
-canSubmit=false;
-document.getElementById("gameAnswer").disabled=true;
-document.getElementById("answerBtn").disabled=true;
 }
 
-function unlockAnswer(){
-canSubmit=true;
-document.getElementById("gameAnswer").disabled=false;
-document.getElementById("answerBtn").disabled=false;
-document.getElementById("gameAnswer").focus();
+function setGameMessage(message) {
+el("gameMessage").textContent = message;
 }
 
-function startCooldown(seconds=20){
+function setQuestionDisplay(prompt) {
+
+el("gameQuestion").textContent =
+prompt || "Question unavailable.";
+
+}
+
+function updateGameProgress(questionNumber,total,correct) {
+
+currentQuestionNumber = Number(questionNumber || 0);
+
+correctCount = Number(correct || 0);
+
+el("questionProgress").textContent =
+"Question " + currentQuestionNumber + "/" + total;
+
+el("gameScore").textContent =
+"Correct: " + correctCount + "/" + total;
+
+}
+
+function lockAnswer() {
+
+canSubmit = false;
+
+el("gameAnswer").disabled = true;
+
+el("answerBtn").disabled = true;
+
+}
+
+function unlockAnswer() {
+
+canSubmit = true;
+
+el("gameAnswer").disabled = false;
+
+el("answerBtn").disabled = false;
+
+el("gameAnswer").focus();
+
+}
+
+function startCooldown(seconds=20) {
 
 clearGameTimer();
 
-cooldownSeconds=Math.max(1,Number(seconds)||20);
+cooldownSeconds = Math.max(1,Number(seconds) || 20);
 
 lockAnswer();
 
-const msg=document.getElementById("gameMessage");
+const msg = el("gameMessage");
 
-function tick(){
+function tick() {
 
-msg.textContent=
-"⏳ Next question available in "+cooldownSeconds+" seconds.";
+msg.textContent =
+"⏳ Next question available in " +
+cooldownSeconds + " seconds.";
 
 cooldownSeconds--;
 
-if(cooldownSeconds<0){
+if(cooldownSeconds < 0) {
 
 clearGameTimer();
 
 unlockAnswer();
 
-msg.textContent="🎮 You can now answer the next question!";
+msg.textContent =
+"🎮 You can now answer the next question!";
 
 }
 
@@ -766,57 +1330,70 @@ msg.textContent="🎮 You can now answer the next question!";
 
 tick();
 
-cooldownTimer=setInterval(tick,1000);
+cooldownTimer = setInterval(tick,1000);
 
 }
 
-// ==================================
+// ======================================
 // START GAME ROUND
-// ==================================
+// ======================================
 
-async function openGame(game){
+async function openGame(game) {
 
 clearGameTimer();
 
-currentGame=game;
-currentRoundId=null;
-currentQuestionNumber=0;
-correctCount=0;
-canSubmit=false;
-submitting=false;
+currentGame = game;
 
-document.getElementById("gameArea").style.display="block";
-document.querySelector(".game-grid").style.display="none";
+currentRoundId = null;
 
-document.getElementById("gameTitle").textContent=
-game==="number-letter"
-?"🔢 Number & Letter Scramble"
-:"🔤 Scramble Letter";
+currentQuestionNumber = 0;
 
-document.getElementById("gameQuestion").textContent="Loading question...";
-document.getElementById("gameAnswer").value="";
-document.getElementById("gameAnswer").disabled=true;
-document.getElementById("answerBtn").disabled=true;
-document.getElementById("gameProgress");
+correctCount = 0;
 
-document.getElementById("questionProgress").textContent="Question 0/10";
-document.getElementById("gameScore").textContent="Correct: 0/10";
+canSubmit = false;
+
+submitting = false;
+
+el("gameArea").style.display = "block";
+
+document.querySelector(".game-grid").style.display = "none";
+
+el("gameTitle").textContent =
+game === "number-letter"
+? "🔢 Number & Letter Scramble"
+: "🔤 Scramble Letter";
+
+el("gameQuestion").textContent = "Loading question...";
+
+el("gameAnswer").value = "";
+
+el("gameAnswer").disabled = true;
+
+el("answerBtn").disabled = true;
+
+el("questionProgress").textContent = "Question 0/10";
+
+el("gameScore").textContent = "Correct: 0/10";
 
 setGameMessage("Connecting to secure game server...");
 
-try{
+try {
 
-const {data,error}=await db.rpc("start_game_round",{
+const {data,error} = await db.rpc("start_game_round",{
 p_game_name:game
 });
 
-if(error)throw error;
+if(error) throw error;
 
-if(!data||data.status!=="started"){
-throw new Error(data?.message||"Unable to start game round.");
+if(!data || data.status !== "started") {
+
+throw new Error(
+data?.message || "Unable to start game round."
+);
+
 }
 
-currentRoundId=data.round_id;
+currentRoundId = data.round_id;
 
 updateGameProgress(
 data.question_number,
@@ -826,18 +1403,19 @@ data.correct_count
 
 setQuestionDisplay(data.prompt);
 
-document.getElementById("gameAnswer").value="";
+el("gameAnswer").value = "";
 
-// First question can be answered immediately.
 unlockAnswer();
 
 setGameMessage("💜 Round started! Answer the first question.");
 
-}catch(error){
+} catch(error) {
 
 console.error("Start game error:",error);
 
-setGameMessage("❌ Unable to start game: "+error.message);
+setGameMessage(
+"❌ Unable to start game: " + error.message
+);
 
 lockAnswer();
 
@@ -845,46 +1423,56 @@ lockAnswer();
 
 }
 
-// ==================================
-// SUBMIT ANSWER TO SUPABASE
-// ==================================
+// ======================================
+// SUBMIT ANSWER
+// ======================================
 
-async function submitGameAnswer(){
+async function submitGameAnswer() {
 
-if(!canSubmit||submitting||!currentRoundId)return;
-
-const input=document.getElementById("gameAnswer");
-const answer=input.value.trim().toUpperCase();
-
-if(!answer){
-setGameMessage("Please type your answer first.");
+if(!canSubmit || submitting || !currentRoundId) {
 return;
 }
 
-submitting=true;
+const input = el("gameAnswer");
+
+const answer = input.value.trim().toUpperCase();
+
+if(!answer) {
+
+setGameMessage("Please type your answer first.");
+
+return;
+
+}
+
+submitting = true;
+
 lockAnswer();
 
 setGameMessage("Checking your answer securely...");
 
-try{
+try {
 
-const {data,error}=await db.rpc("submit_game_answer",{
+const {data,error} = await db.rpc("submit_game_answer",{
 p_round_id:currentRoundId,
 p_answer:answer
 });
 
-if(error)throw error;
+if(error) throw error;
 
-if(!data){
+if(!data) {
+
 throw new Error("No response received from server.");
+
 }
 
-// SERVER-SIDE COOLDOWN RESPONSE
-if(data.status==="cooldown"){
+// SERVER COOLDOWN
 
-const wait=Number(data.wait_seconds)||20;
+if(data.status === "cooldown") {
 
-input.value=answer;
+const wait = Number(data.wait_seconds) || 20;
+
+input.value = answer;
 
 setGameMessage("⏳ Please wait before answering again.");
 
@@ -895,7 +1483,8 @@ return;
 }
 
 // ACCEPTED ANSWER
-if(data.status==="accepted"){
+
+if(data.status === "accepted") {
 
 updateGameProgress(
 data.question_number,
@@ -903,24 +1492,20 @@ data.total_questions,
 data.correct_count
 );
 
-input.value="";
+input.value = "";
 
-if(data.is_correct){
+if(data.is_correct) {
 
 setGameMessage("✅ Correct answer!");
 
-}else{
+} else {
 
 setGameMessage("❌ Incorrect answer. Keep going!");
 
 }
 
-// The server supplies the next question.
-// The client only displays it.
 setQuestionDisplay(data.prompt);
 
-// Enforce the normal 20-second waiting period.
-// The server independently validates the cooldown.
 startCooldown(20);
 
 return;
@@ -928,7 +1513,8 @@ return;
 }
 
 // COMPLETED ROUND
-if(data.status==="completed"){
+
+if(data.status === "completed") {
 
 clearGameTimer();
 
@@ -938,234 +1524,386 @@ data.total_questions,
 data.correct_count
 );
 
-document.getElementById("gameQuestion").textContent=
-"🏁 ROUND COMPLETED!";
+el("gameQuestion").textContent = "🏁 ROUND COMPLETED!";
 
-input.value="";
+input.value = "";
+
 lockAnswer();
 
-if(data.perfect){
+if(data.perfect) {
 
-const reward=Number(data.reward||0);
+const reward = Number(data.reward || 0);
 
 setGameMessage(
-"🎉 PERFECT SCORE! 10/10! You earned ₱"+
-reward.toFixed(2)+"!"
+"🎉 PERFECT SCORE! 10/10! You earned " +
+formatMoney(reward) + "!"
 );
 
-}else{
+} else {
 
 setGameMessage(
-"Round completed! Your score: "+
-data.correct_count+"/10. No reward this round."
+"Round completed! Your score: " +
+data.correct_count + "/10. No reward this round."
 );
 
 }
 
-document.getElementById("gameScore").textContent=
-"Final Score: "+data.correct_count+"/10";
+el("gameScore").textContent =
+"Final Score: " + data.correct_count + "/10";
 
-currentRoundId=null;
+currentRoundId = null;
 
-// Refresh points directly from Supabase.
 await refreshUserPoints();
 
 return;
 
 }
 
-throw new Error(data.message||"Unexpected server response.");
+throw new Error(
+data.message || "Unexpected server response."
+);
 
-}catch(error){
+} catch(error) {
 
 console.error("Submit answer error:",error);
 
-setGameMessage("❌ "+error.message);
+setGameMessage("❌ " + error.message);
 
 unlockAnswer();
 
-}finally{
+} finally {
 
-submitting=false;
-
-}
+submitting = false;
 
 }
 
-// ==================================
+}
+
+// ======================================
 // CLOSE GAME
-// ==================================
+// ======================================
 
-function closeGame(){
+function closeGame() {
 
 clearGameTimer();
 
-canSubmit=false;
-submitting=false;
-currentRoundId=null;
+canSubmit = false;
 
-document.getElementById("gameArea").style.display="none";
-document.querySelector(".game-grid").style.display="grid";
+submitting = false;
 
-document.getElementById("gameAnswer").value="";
+currentRoundId = null;
+
+el("gameArea").style.display = "none";
+
+document.querySelector(".game-grid").style.display = "grid";
+
+el("gameAnswer").value = "";
 
 }
 
-// ==================================
-// LOGOUT AND SESSION RESTORE
-// ==================================
+// ======================================
+// CASH OUT PAGE
+// ======================================
 
-async function logout(){
+async function openCashOut() {
+
+el("mainContainer").style.display = "none";
+
+el("cashOutSection").style.display = "block";
+
+el("cashOutBalance").textContent = "Loading...";
+
+el("cashOutResult").style.display = "none";
+
+try {
+
+await updateCashOutBalance();
+
+} catch(error) {
+
+el("cashOutBalance").textContent = "Unavailable";
+
+alert("Unable to load balance: " + error.message);
+
+}
+
+}
+
+function closeCashOut() {
+
+el("cashOutSection").style.display = "none";
+
+el("mainContainer").style.display = "block";
+
+}
+
+// Preview only. Does not create a database request,
+// deduct points, or transfer money.
+
+function submitCashOut() {
+
+const amount = Number(el("cashOutAmount").value);
+
+const method = el("cashOutMethod").value;
+
+const accountName = el("cashOutName").value.trim();
+
+const accountNumber = el("cashOutNumber").value.trim();
+
+const result = el("cashOutResult");
+
+if(!amount || amount <= 0) {
+
+alert("Please enter a valid amount.");
+
+return;
+
+}
+
+if(amount > currentBalance) {
+
+alert("Insufficient available balance.");
+
+return;
+
+}
+
+if(!method || !accountName || !accountNumber) {
+
+alert("Please complete the withdrawal details.");
+
+return;
+
+}
+
+if(!/^[0-9+\-\s]{7,20}$/.test(accountNumber)) {
+
+alert("Please check the account number format.");
+
+return;
+
+}
+
+result.style.display = "block";
+
+result.textContent =
+"PREVIEW ONLY\n\n" +
+"Amount: " + formatMoney(amount) + "\n" +
+"Payment Method: " + method + "\n" +
+"Account Name: " + accountName + "\n" +
+"Account Number: " + accountNumber + "\n\n" +
+"No points have been deducted. No money has been transferred. This is not an actual withdrawal request.";
+
+}
+
+// ======================================
+// PROFILE PAGE
+// ======================================
+
+async function openProfile() {
+
+el("dashboard").style.display = "none";
+
+el("profileSection").style.display = "block";
+
+el("profileDetails").textContent = "Loading profile...";
+
+try {
+
+const {data:sessionData} = await db.auth.getSession();
+
+const user = sessionData?.session?.user;
+
+if(!user) throw new Error("Please log in again.");
+
+const {data,error} = await db
+.from("profiles")
+.select("username,full_name,points,status,referral_code")
+.eq("id",user.id)
+.single();
+
+if(error) throw error;
+
+el("profileDetails").innerHTML = "";
+
+const fields = [
+["Full Name",data.full_name || "Not provided"],
+["Username",data.username || "Not provided"],
+["Email",user.email || "Not provided"],
+["Referral Code",data.referral_code || "Not available"],
+["Account Status",data.status || "Unknown"],
+["Total Points",formatMoney(data.points)]
+];
+
+fields.forEach(item => {
+
+const card = document.createElement("div");
+
+card.className = "feature-card";
+
+card.textContent = item[0] + ": " + item[1];
+
+el("profileDetails").appendChild(card);
+
+});
+
+} catch(error) {
+
+el("profileDetails").textContent = error.message;
+
+}
+
+}
+
+// ======================================
+// SCORES & HISTORY
+// ======================================
+
+async function openHistory() {
+
+el("dashboard").style.display = "none";
+
+el("historySection").style.display = "block";
+
+el("historyDetails").textContent = "Loading game history...";
+
+try {
+
+const {data:sessionData} = await db.auth.getSession();
+
+const user = sessionData?.session?.user;
+
+if(!user) throw new Error("Please log in again.");
+
+const {data,error} = await db
+.from("game_history")
+.select("game_name,answer_correct,points,created_at")
+.eq("user_id",user.id)
+.order("created_at",{ascending:false})
+.limit(50);
+
+if(error) throw error;
+
+const container = el("historyDetails");
+
+container.innerHTML = "";
+
+if(!data || data.length === 0) {
+
+container.textContent = "No game history yet.";
+
+return;
+
+}
+
+data.forEach(item => {
+
+const card = document.createElement("div");
+
+card.className = "feature-card";
+
+const date = item.created_at
+? new Date(item.created_at).toLocaleString()
+: "Unknown date";
+
+card.textContent =
+"Game: " + item.game_name + "\n" +
+"Result: " + (item.answer_correct ? "Correct" : "Incorrect") + "\n" +
+"Points: " + formatMoney(item.points) + "\n" +
+"Date: " + date;
+
+card.style.whiteSpace = "pre-line";
+
+container.appendChild(card);
+
+});
+
+} catch(error) {
+
+el("historyDetails").textContent =
+"Unable to load history: " + error.message;
+
+}
+
+}
+
+function backToDashboard() {
+
+el("profileSection").style.display = "none";
+
+el("historySection").style.display = "none";
+
+el("dashboard").style.display = "block";
+
+}
+
+// ======================================
+// LOGOUT
+// ======================================
+
+async function logout() {
 
 clearGameTimer();
 
-currentRoundId=null;
-canSubmit=false;
-submitting=false;
+currentRoundId = null;
+
+canSubmit = false;
+
+submitting = false;
 
 await db.auth.signOut();
 
-document.getElementById("dashboard").style.display="none";
-document.getElementById("authSection").style.display="block";
-document.getElementById("adminPanel").classList.add("hidden");
+el("dashboard").style.display = "none";
 
-document.getElementById("authForm").reset();
+el("authSection").style.display = "block";
+
+el("adminPanel").classList.add("hidden");
+
+el("authForm").reset();
+
+el("cashOutSection").style.display = "none";
+
+el("profileSection").style.display = "none";
+
+el("historySection").style.display = "none";
+
+el("mainContainer").style.display = "block";
 
 showLogin();
+
 showMessage("You have been logged out.");
 
 }
 
-async function checkSession(){
+// ======================================
+// SESSION RESTORE
+// ======================================
 
-const {data,error}=await db.auth.getSession();
+async function checkSession() {
 
-if(error){
+const {data,error} = await db.auth.getSession();
+
+if(error) {
+
 showMessage(error.message,"#ff9aaa");
+
 return;
+
 }
 
-if(data.session){
+if(data.session) {
+
 await showDashboard(data.session.user);
-}
 
 }
 
-
-
-async function openCashOut() {
-    const section = document.getElementById("cashOutSection");
-
-    section.style.display = "block";
-
-    const balanceElement = document.getElementById("cashOutBalance");
-    balanceElement.textContent = "Loading...";
-
-    await updateCashOutBalance();
 }
+
+// RUN ON PAGE LOAD
+
+checkSession();
+
 </script>
-   
-<div id="cashOutSection" class="cashout-page">
-
-  <div class="cashout-header">
-    <button onclick="closeCashOut()" class="back-btn">←</button>
-    <div>
-      <h2>Cash Out 💸</h2>
-      <p>Withdraw your available rewards</p>
-    </div>
-  </div>
-
-  <div class="cashout-balance">
-    <p>AVAILABLE BALANCE</p>
-    <h1 id="cashOutBalance">₱0.00</h1>
-    <span>SMTB Rewards Wallet 💜</span>
-  </div>
-
-  <div class="cashout-form">
-    <h3>Withdrawal Details</h3>
-
-    <label>Amount to withdraw</label>
-    <div class="amount-box">
-      <span>₱</span>
-      <input type="number" id="cashOutAmount"
-        placeholder="0.00" min="1" step="0.01">
-    </div>
-
-    <label>Payment Method</label>
-    <select id="cashOutMethod">
-      <option value="">Choose payment method</option>
-      <option value="GCash">GCash</option>
-      <option value="Maya">Maya</option>
-    </select>
-
-    <label>Account Name</label>
-    <input type="text" id="cashOutName"
-      placeholder="Full name">
-
-    <label>Account Number</label>
-    <input type="text" id="cashOutNumber"
-      placeholder="Mobile number">
-
-    <button class="cashout-submit" onclick="submitCashOut()">
-      💸 SUBMIT CASH-OUT REQUEST
-    </button>
-
-    <p class="cashout-note">
-      Your withdrawal request will be reviewed by the admin.
-    </p>
-  </div>
-
-</div>
 
 </body>
-    
-<!-- CASH OUT SECTION -->
-
-  <h2>💸 CASH OUT</h2>
-  <p>Request your points withdrawal.</p>
-
-  <div class="cashout-card">
-    <p>AVAILABLE BALANCE</p>
-    <h1 id="cashOutBalance">₱0.00</h1>
-
-  <label>Withdrawal Amount (₱)</label>
-  <input
-    type="number"
-    id="cashOutAmount"
-    placeholder="Enter amount"
-    min="1"
-    step="0.01"
-  >
-
-  <label>Payment Method</label>
-  <select id="cashOutMethod">
-    <option value="">Select payment method</option>
-    <option value="GCash">GCash</option>
-    <option value="Maya">Maya</option>
-  </select>
-
-  <label>Account Name</label>
-  <input
-    type="text"
-    id="cashOutName"
-    placeholder="Enter account name"
-  >
-
-  <label>Account Number</label>
-  <input
-    type="text"
-    id="cashOutNumber"
-    placeholder="Enter account number"
-  >
-
-  <button type="button" onclick="submitCashOut()">
-    SUBMIT CASH-OUT REQUEST
-  </button>
-
-  <button type="button" onclick="closeCashOut()">
-    BACK TO DASHBOARD
-  </button>
-
-</div>
-
 </html>
