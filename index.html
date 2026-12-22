@@ -338,32 +338,33 @@ async function showDashboard(user) {
   }
 }
 
+  
 // ==================================
-// ADMIN MEMBER LIST
+// ADMIN MEMBER LIST - SMTB
 // ==================================
 async function loadAdminMembers() {
   const container = document.getElementById("adminMembers");
 
-  const { data: sessionData } = await db.auth.getSession();
-  const currentUser = sessionData.session?.user;
+  const { data: sessionData, error: sessionError } =
+    await db.auth.getSession();
 
-  if (!currentUser || currentUser.id !== ADMIN_ID) {
-    container.textContent = "Unauthorized.";
+  const currentUser = sessionData?.session?.user;
+
+  if (sessionError || !currentUser || currentUser.id !== ADMIN_ID) {
+    container.textContent = "Unauthorized access.";
     return;
   }
 
   container.textContent = "Loading members...";
 
   try {
-    const { data, error } = await db
-      .from("profiles")
-      .select("id, username, full_name, status")
-      .order("username", { ascending: true });
+    // Use the protected Supabase admin function.
+    const { data, error } = await db.rpc("admin_list_members");
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      container.textContent = "No members found.";
+      container.textContent = "No registered members found.";
       return;
     }
 
@@ -374,23 +375,38 @@ async function loadAdminMembers() {
       card.className = "admin-member";
 
       const name = document.createElement("strong");
-      name.textContent = member.username || member.full_name || "Member";
+      name.textContent =
+        member.username || member.full_name || "Member";
 
-      const status = document.createElement("p");
-      status.textContent = "Status: " + (member.status || "pending");
+      const details = document.createElement("div");
+      details.style.fontSize = "12px";
+      details.style.lineHeight = "1.8";
+      details.style.marginTop = "8px";
+
+      const status = (member.status || "pending").toLowerCase();
+
+      details.textContent =
+        "Full Name: " + (member.full_name || "Not provided") +
+        "\nReferral Code: " + (member.referral_code || "None") +
+        "\nUpline: " + (member.upline_username || "No upline") +
+        "\nStatus: " + status.toUpperCase();
+
+      details.style.whiteSpace = "pre-line";
 
       card.appendChild(name);
-      card.appendChild(status);
+      card.appendChild(details);
 
-      if (member.id !== ADMIN_ID) {
+      if (member.member_id !== ADMIN_ID && status === "pending") {
         const approveBtn = document.createElement("button");
         approveBtn.textContent = "APPROVE";
-        approveBtn.onclick = () => updateMemberStatus(member.id, "approved");
+        approveBtn.onclick = () =>
+          updateMemberStatus(member.member_id, "approved");
 
         const rejectBtn = document.createElement("button");
         rejectBtn.textContent = "REJECT";
         rejectBtn.className = "reject";
-        rejectBtn.onclick = () => updateMemberStatus(member.id, "rejected");
+        rejectBtn.onclick = () =>
+          updateMemberStatus(member.member_id, "rejected");
 
         card.appendChild(approveBtn);
         card.appendChild(rejectBtn);
@@ -399,23 +415,34 @@ async function loadAdminMembers() {
       container.appendChild(card);
     });
 
-  } catch(error) {
+  } catch (error) {
+    console.error("Admin members error:", error);
+
     container.textContent =
-      "Unable to load members: " + error.message +
-      ". Check your profiles SELECT policy for the admin.";
+      "Unable to load members: " + error.message;
   }
 }
 
+// ==================================
+// APPROVE / REJECT MEMBER
+// ==================================
 async function updateMemberStatus(memberId, status) {
   const { data: sessionData } = await db.auth.getSession();
-  const currentUser = sessionData.session?.user;
+  const currentUser = sessionData?.session?.user;
 
   if (!currentUser || currentUser.id !== ADMIN_ID) {
     alert("Unauthorized.");
     return;
   }
 
-  if (!confirm("Are you sure you want to set this member to " + status + "?")) {
+  if (!["approved", "rejected"].includes(status)) {
+    alert("Invalid member status.");
+    return;
+  }
+
+  if (!confirm(
+    "Are you sure you want to " + status + " this member?"
+  )) {
     return;
   }
 
@@ -427,11 +454,13 @@ async function updateMemberStatus(memberId, status) {
 
     if (error) throw error;
 
-    alert("Member status updated.");
+    alert("Member status successfully updated!");
+
     await loadAdminMembers();
 
-  } catch(error) {
-    alert("Unable to update status: " + error.message);
+  } catch (error) {
+    console.error("Member update error:", error);
+    alert("Unable to update member: " + error.message);
   }
 }
 
