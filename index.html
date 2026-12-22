@@ -898,9 +898,18 @@ await showDashboard(data.session.user);
 
 }
 
-checkSession();
 function openCashOut() {
-    alert("CASH OUT PAGE 💸");
+    const section = document.getElementById("cashOutSection");
+
+    if (section) {
+        section.style.display = "block";
+    } else {
+        alert("Cash Out section not found!");
+    }
+}
+
+function closeCashOut() {
+    document.getElementById("cashOutSection").style.display = "none";
 }
 </script>
 </body>
