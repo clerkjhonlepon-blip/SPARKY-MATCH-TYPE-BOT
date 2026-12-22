@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,6 +7,7 @@
 <title>SPARKY MATCH &amp; TYPE BOT</title>
 <meta name="description" content="SPARKY MATCH & TYPE BOT - Play, match, type and earn points.">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
 :root{--pink:#f044dc;--purple:#8d35ff;--deep:#10052f;--cyan:#55dfff;--ink:#291044}
 *{box-sizing:border-box}
@@ -39,60 +41,74 @@ input:focus{border-color:#f044dc;box-shadow:0 0 0 3px #d84cff33}
 .menu-list button{background:linear-gradient(135deg,#fff,#ead7ff);color:#4b167d;border:1px solid #e5b6ff;padding:14px 10px;border-radius:12px;text-align:left;font-weight:bold;cursor:pointer;font-size:13px}
 .logout{background:linear-gradient(100deg,#32105e,#211047);border:1px solid #b96bff;color:#f5eaff}
 #gameArea{padding:15px;margin:12px 0 20px;border:1px solid #9f55ff;border-radius:16px;background:#1b0a45;box-shadow:inset 0 0 18px #9c36ff22}
-#gameArea h2{overflow-wrap:anywhere;color:#fff;font-size:19px}#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:11px;background:linear-gradient(100deg,#f044dc,#8d35ff);color:white;font-weight:bold;cursor:pointer}
+#gameArea h2{overflow-wrap:anywhere;color:#fff;font-size:19px}
+#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:11px;background:linear-gradient(100deg,#f044dc,#8d35ff);color:white;font-weight:bold;cursor:pointer}
 #gameArea #gameMessage{font-size:13px;color:#f4d9ff;overflow-wrap:anywhere}
+.admin-member{background:#291052;border:1px solid #9f55ff;border-radius:12px;padding:12px;margin:10px 0;text-align:left;overflow-wrap:anywhere}
+.admin-member button{padding:9px;margin:5px 5px 0 0;border:0;border-radius:8px;color:white;background:#8d35ff;font-weight:bold}
+.admin-member button.reject{background:#b52e65}
 .hidden{display:none!important}
 @media(max-width:380px){.container{padding:12px}.menu-list button{font-size:12px}.game-grid b{font-size:11px}.hero{height:120px}}
 </style>
 </head>
+
 <body>
 <div class="container">
-  <div class="hero"><img src="smtb-banner.png" alt="SPARKY MATCH & TYPE BOT banner"></div>
+  <div class="hero">
+    <img src="smtb-banner.png" alt="SPARKY MATCH & TYPE BOT banner">
+  </div>
 
   <section id="authSection">
     <div class="logo">💜</div>
     <h1>SPARKY MATCH &amp; TYPE BOT</h1>
     <p class="subtitle">PLAY • MATCH • TYPE • EARN POINTS</p>
+
     <div class="tabs">
       <button type="button" id="loginTab" class="active" onclick="showLogin()">LOGIN</button>
       <button type="button" id="registerTab" onclick="showRegister()">REGISTER</button>
     </div>
+
     <form id="authForm">
       <div id="nameFields" class="hidden">
         <input id="fullname" type="text" placeholder="Full Name" maxlength="60" autocomplete="name">
         <input id="username" type="text" placeholder="Username" minlength="3" maxlength="20" autocomplete="username">
       </div>
+
       <input id="email" type="email" placeholder="Email Address" required autocomplete="email">
       <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required autocomplete="current-password">
       <button id="submitBtn" class="main-btn" type="submit">LOGIN</button>
     </form>
+
     <p id="message" class="message" aria-live="polite"></p>
   </section>
 
   <section id="dashboard" class="dashboard">
     <header class="dash-header">
-      <div><small>WELCOME TO</small><h2>🌸 SMTB</h2><p id="welcomeText">Hello, User!</p></div>
+      <div>
+        <small>WELCOME TO</small>
+        <h2>🌸 SMTB</h2>
+        <p id="welcomeText">Hello, User!</p>
+      </div>
       <div class="avatar">💜</div>
     </header>
-    <div class="points-card"><small>YOUR TOTAL POINTS</small><h1 id="userPoints">0</h1><p>✨ Keep playing and collecting points!</p></div>
 
-<!-- ADMIN MEMBERS PANEL -->
-<div id="adminPanel" class="hidden">
-  <h3 class="section-title">🔐 ADMIN CONTROL PANEL</h3>
+    <div class="points-card">
+      <small>YOUR TOTAL POINTS</small>
+      <h1 id="userPoints">0</h1>
+      <p>✨ Keep playing and collecting points!</p>
+    </div>
 
-  <div class="points-card">
-    <h3>👑 Super Admin</h3>
-    <p>Manage SMTB member registrations</p>
-    <button type="button" class="main-btn"
-      onclick="loadAdminMembers()">
-      🔄 REFRESH MEMBERS
-    </button>
-  </div>
-
-  <div id="adminMembers">
-    <p>Loading members...</p>
-  </div>
-</div>
+    <div id="adminPanel" class="hidden">
+      <h3 class="section-title">🔐 ADMIN CONTROL PANEL</h3>
+      <div class="points-card">
+        <h3>👑 Super Admin</h3>
+        <p>Manage SMTB member registrations</p>
+        <button type="button" class="main-btn" onclick="loadAdminMembers()">🔄 REFRESH MEMBERS</button>
+      </div>
+      <div id="adminMembers">
+        <p>Press refresh to load members.</p>
+      </div>
+    </div>
 
     <h3 class="section-title">🎮 Choose Your Game</h3>
     <div class="game-grid">
@@ -101,10 +117,12 @@ input:focus{border-color:#f044dc;box-shadow:0 0 0 3px #d84cff33}
     </div>
 
     <div id="gameArea" style="display:none;">
-      <h3 id="gameTitle">🎮 Game</h3><h2 id="gameQuestion"></h2>
+      <h3 id="gameTitle">🎮 Game</h3>
+      <h2 id="gameQuestion"></h2>
       <input id="gameAnswer" type="text" placeholder="Type your answer" autocomplete="off">
       <button type="button" onclick="submitGameAnswer()">SUBMIT ANSWER</button>
-      <p id="gameMessage" aria-live="polite"></p><p id="gameScore">Points: 0.00</p>
+      <p id="gameMessage" aria-live="polite"></p>
+      <p id="gameScore">Points: 0.00</p>
       <button type="button" onclick="closeGame()">⬅ Back to Games</button>
     </div>
 
@@ -115,18 +133,20 @@ input:focus{border-color:#f044dc;box-shadow:0 0 0 3px #d84cff33}
       <button type="button" onclick="comingSoon('Cash In')">💰 Cash In</button>
       <button type="button" onclick="comingSoon('Cash Out')">💸 Cash Out</button>
     </div>
+
     <button type="button" class="main-btn logout" onclick="logout()">LOG OUT</button>
   </section>
 </div>
 
 <script>
 // ==================================
-// SMTB SUPABASE CONFIGURATION
+// SUPABASE CONFIGURATION
 // ==================================
-// Keep your existing project credentials. The URL must NOT end with a colon.
 const SUPABASE_URL = "https://xrombxhmvgfphgvetekv.supabase.co";
-const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndGVrdmUiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTc5NjU1OTcyMCwiZXhwIjoyMTEyMTM1NzIwfQ.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
 
 let currentMode = "login";
 let currentGame = "";
@@ -136,13 +156,20 @@ let cooldownTimer = null;
 let cooldownSeconds = 20;
 let canSubmit = false;
 
-const scrambleWords = ["APPLE","ORANGE","BANANA","SCHOOL","COMPUTER","PURPLE","GARDEN","MONKEY","PLANET","FRIEND"];
+const scrambleWords = [
+  "APPLE","ORANGE","BANANA","SCHOOL","COMPUTER",
+  "PURPLE","GARDEN","MONKEY","PLANET","FRIEND"
+];
 
+// ==================================
+// GENERAL FUNCTIONS
+// ==================================
 function showMessage(text, color = "#f5dfff") {
   const msg = document.getElementById("message");
   msg.textContent = text;
   msg.style.color = color;
 }
+
 function showLogin() {
   currentMode = "login";
   document.getElementById("nameFields").classList.add("hidden");
@@ -152,6 +179,7 @@ function showLogin() {
   document.getElementById("password").autocomplete = "current-password";
   showMessage("");
 }
+
 function showRegister() {
   currentMode = "register";
   document.getElementById("nameFields").classList.remove("hidden");
@@ -162,33 +190,69 @@ function showRegister() {
   showMessage("");
 }
 
+function comingSoon(feature) {
+  alert(feature + " feature is coming soon!");
+}
+
 // ==================================
-// REGISTER AND LOGIN
+// LOGIN AND REGISTER
 // ==================================
 document.getElementById("authForm").addEventListener("submit", async function(e) {
   e.preventDefault();
+
   const btn = document.getElementById("submitBtn");
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
+
   btn.disabled = true;
   showMessage("Please wait...");
+
   try {
     if (currentMode === "register") {
       const fullname = document.getElementById("fullname").value.trim();
       const username = document.getElementById("username").value.trim();
-      if (!fullname || !username) throw new Error("Please complete your name and username.");
-      if (username.length < 3 || username.length > 20 || !/^[a-zA-Z0-9_]+$/.test(username)) {
+
+      if (!fullname || !username) {
+        throw new Error("Please complete your name and username.");
+      }
+
+      if (username.length < 3 || username.length > 20 ||
+          !/^[a-zA-Z0-9_]+$/.test(username)) {
         throw new Error("Username must be 3–20 characters and use only letters, numbers, or underscores.");
       }
-      const {data,error} = await db.auth.signUp({email,password,options:{data:{full_name:fullname,username}}});
+
+      const { data, error } = await db.auth.signUp({
+        email,
+        password,
+        options: {
+          data: {
+            full_name: fullname,
+            username: username
+          }
+        }
+      });
+
       if (error) throw error;
-      if (data.session) await showDashboard(data.user);
-      else showMessage("Registration successful! Check your email to verify your account.", "#8ff0b0");
+
+      if (data.session && data.user) {
+        await showDashboard(data.user);
+      } else {
+        showMessage(
+          "Registration successful! Check your email to verify your account. Your account will need admin approval.",
+          "#8ff0b0"
+        );
+      }
+
     } else {
-      const {data,error} = await db.auth.signInWithPassword({email,password});
+      const { data, error } = await db.auth.signInWithPassword({
+        email,
+        password
+      });
+
       if (error) throw error;
       await showDashboard(data.user);
     }
+
   } catch(error) {
     showMessage(error.message || "Something went wrong. Please try again.", "#ff9aaa");
   } finally {
@@ -197,25 +261,16 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
 });
 
 // ==================================
-// USER DASHBOARD
+// USER DASHBOARD AND APPROVAL CHECK
 // ==================================
-const adminPanel = document.getElementById("adminPanel");
-
-adminPanel.classList.toggle(
-  "hidden",
-  user.id !== ADMIN_ID
-);
-
-if (user.id === ADMIN_ID) {
-  await loadAdminMembers();
-}
 async function showDashboard(user) {
   const authSection = document.getElementById("authSection");
   const dashboard = document.getElementById("dashboard");
+  const adminPanel = document.getElementById("adminPanel");
 
-  // Hide dashboard until approval is verified
   dashboard.style.display = "none";
   authSection.style.display = "block";
+  adminPanel.classList.add("hidden");
 
   showMessage("Checking account approval...");
 
@@ -238,125 +293,39 @@ async function showDashboard(user) {
       await db.auth.signOut();
 
       if (status === "pending") {
-        showMessage(
-          "⏳ Your account is waiting for admin approval.",
-          "#ffd477"
-        );
+        showMessage("⏳ Your account is waiting for admin approval.", "#ffd477");
       } else if (status === "rejected") {
-        showMessage(
-          "❌ Your registration was rejected. Please contact the admin.",
-          "#ff9aaa"
-        );
+        showMessage("❌ Your registration was rejected. Please contact the admin.", "#ff9aaa");
       } else {
-        showMessage(
-          "Account status is not valid. Please contact the admin.",
-          "#ff9aaa"
-        );
+        showMessage("Account status is not valid. Please contact the admin.", "#ff9aaa");
       }
 
       return;
     }
 
-    const username =
-      data.username || data.full_name || user.email || "User";
+    const username = data.username || data.full_name || user.email || "User";
 
     document.getElementById("welcomeText").textContent =
       "Hello, " + username + "! 💗";
 
-    document.getElementById("userPoints").textContent =
-      data.points ?? 0;
+    document.getElementById("userPoints").textContent = data.points ?? 0;
+
+    // Show admin panel only to the designated admin account.
+    if (user.id === ADMIN_ID) {
+      adminPanel.classList.remove("hidden");
+    } else {
+      adminPanel.classList.add("hidden");
+    }
 
     showMessage("");
     authSection.style.display = "none";
     dashboard.style.display = "block";
 
-  } catch (error) {
-    await db.auth.signOut();
-
-    dashboard.style.display = "none";
-    authSection.style.display = "block";
-
-    showMessage(
-      error.message || "Unable to verify account approval.",
-      "#ff9aaa"
-    );
-  }
-}
-
-const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
-
-async function loadAdminMembers() {
-  const container = document.getElementById("adminMembers");
-
-// ==================================
-// USER DASHBOARD
-// ==================================
-
-const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
-
-async function showDashboard(user) {
-  const authSection = document.getElementById("authSection");
-  const dashboard = document.getElementById("dashboard");
-  const adminPanel = document.getElementById("adminPanel");
-
-  dashboard.style.display = "none";
-  authSection.style.display = "block";
-
-  showMessage("Checking account approval...");
-
-  try {
-    const { data, error } = await db
-      .from("profiles")
-      .select("username, full_name, points, status")
-      .eq("id", user.id)
-      .maybeSingle();
-
-    if (error) throw error;
-
-    if (!data) {
-      throw new Error("Profile not found. Contact admin.");
-    }
-
-    const status = (data.status || "pending").toLowerCase();
-
-    if (status !== "approved") {
-      await db.auth.signOut();
-
-      showMessage(
-        status === "pending"
-          ? "⏳ Waiting for admin approval."
-          : "❌ Account not approved. Contact admin.",
-        "#ffd477"
-      );
-
-      return;
-    }
-
-    const username =
-      data.username || data.full_name || user.email || "User";
-
-    document.getElementById("welcomeText").textContent =
-      "Hello, " + username + "! 💗";
-
-    document.getElementById("userPoints").textContent =
-      data.points ?? 0;
-
-    // ADMIN PANEL VISIBILITY
-    adminPanel.classList.toggle(
-      "hidden",
-      user.id !== ADMIN_ID
-    );
-
-    // LOAD MEMBERS FOR SUPER ADMIN ONLY
     if (user.id === ADMIN_ID) {
       await loadAdminMembers();
     }
 
-    showMessage("");
-    authSection.style.display = "none";
-    dashboard.style.display = "block";
-
-  } catch (error) {
+  } catch(error) {
     await db.auth.signOut();
 
     dashboard.style.display = "none";
@@ -369,80 +338,260 @@ async function showDashboard(user) {
   }
 }
 
+// ==================================
+// ADMIN MEMBER LIST
+// ==================================
+async function loadAdminMembers() {
+  const container = document.getElementById("adminMembers");
+
+  const { data: sessionData } = await db.auth.getSession();
+  const currentUser = sessionData.session?.user;
+
+  if (!currentUser || currentUser.id !== ADMIN_ID) {
+    container.textContent = "Unauthorized.";
+    return;
+  }
+
+  container.textContent = "Loading members...";
+
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("id, username, full_name, status")
+      .order("username", { ascending: true });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      container.textContent = "No members found.";
+      return;
+    }
+
+    container.innerHTML = "";
+
+    data.forEach(member => {
+      const card = document.createElement("div");
+      card.className = "admin-member";
+
+      const name = document.createElement("strong");
+      name.textContent = member.username || member.full_name || "Member";
+
+      const status = document.createElement("p");
+      status.textContent = "Status: " + (member.status || "pending");
+
+      card.appendChild(name);
+      card.appendChild(status);
+
+      if (member.id !== ADMIN_ID) {
+        const approveBtn = document.createElement("button");
+        approveBtn.textContent = "APPROVE";
+        approveBtn.onclick = () => updateMemberStatus(member.id, "approved");
+
+        const rejectBtn = document.createElement("button");
+        rejectBtn.textContent = "REJECT";
+        rejectBtn.className = "reject";
+        rejectBtn.onclick = () => updateMemberStatus(member.id, "rejected");
+
+        card.appendChild(approveBtn);
+        card.appendChild(rejectBtn);
+      }
+
+      container.appendChild(card);
+    });
+
+  } catch(error) {
+    container.textContent =
+      "Unable to load members: " + error.message +
+      ". Check your profiles SELECT policy for the admin.";
+  }
+}
+
+async function updateMemberStatus(memberId, status) {
+  const { data: sessionData } = await db.auth.getSession();
+  const currentUser = sessionData.session?.user;
+
+  if (!currentUser || currentUser.id !== ADMIN_ID) {
+    alert("Unauthorized.");
+    return;
+  }
+
+  if (!confirm("Are you sure you want to set this member to " + status + "?")) {
+    return;
+  }
+
+  try {
+    const { error } = await db.rpc("admin_set_member_status", {
+      p_member_id: memberId,
+      p_status: status
+    });
+
+    if (error) throw error;
+
+    alert("Member status updated.");
+    await loadAdminMembers();
+
+  } catch(error) {
+    alert("Unable to update status: " + error.message);
+  }
+}
 
 // ==================================
-// GAMES (existing front-end game flow)
+// GAMES
 // ==================================
 function openGame(game) {
   currentGame = game;
   gamePoints = 0;
+
   document.getElementById("gameArea").style.display = "block";
   document.querySelector(".game-grid").style.display = "none";
-  document.getElementById("gameTitle").textContent = game === "number-letter" ? "🔢 Number & Letter Scramble" : "🔤 Scramble Letter";
-  document.getElementById("gameScore").textContent = "Points: " + gamePoints.toFixed(2);
+
+  document.getElementById("gameTitle").textContent =
+    game === "number-letter"
+      ? "🔢 Number & Letter Scramble"
+      : "🔤 Scramble Letter";
+
+  document.getElementById("gameScore").textContent =
+    "Points: " + gamePoints.toFixed(2);
+
   nextQuestion();
 }
+
 function nextQuestion() {
   clearInterval(cooldownTimer);
   canSubmit = true;
+
   const input = document.getElementById("gameAnswer");
-  input.disabled = false; input.value = "";
+  input.disabled = false;
+  input.value = "";
+
   document.getElementById("gameMessage").textContent = "";
-  document.getElementById("gameQuestion").textContent = currentGame === "number-letter" ? generateSequence() : generateScrambledWord();
+
+  document.getElementById("gameQuestion").textContent =
+    currentGame === "number-letter"
+      ? generateSequence()
+      : generateScrambledWord();
 }
+
 function generateSequence() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let sequence = "";
-  for (let i=0;i<7;i++) sequence += chars[Math.floor(Math.random()*chars.length)];
+
+  for (let i = 0; i < 7; i++) {
+    sequence += chars[Math.floor(Math.random() * chars.length)];
+  }
+
   correctAnswer = sequence;
   return "Type this exact combination: " + sequence;
 }
+
 function generateScrambledWord() {
-  const word = scrambleWords[Math.floor(Math.random()*scrambleWords.length)];
+  const word = scrambleWords[
+    Math.floor(Math.random() * scrambleWords.length)
+  ];
+
   let scrambled = word;
-  while (scrambled === word && word.length > 1) scrambled = word.split("").sort(()=>Math.random()-.5).join("");
+
+  while (scrambled === word && word.length > 1) {
+    scrambled = word.split("").sort(() => Math.random() - 0.5).join("");
+  }
+
   correctAnswer = word;
   return "Unscramble this word: " + scrambled;
 }
+
 function submitGameAnswer() {
   if (!canSubmit) return;
+
   const input = document.getElementById("gameAnswer");
   const answer = input.value.trim().toUpperCase();
-  if (!answer) { document.getElementById("gameMessage").textContent = "Please type your answer first."; return; }
-  canSubmit = false; input.disabled = true;
-  if (answer === correctAnswer) {
-    const randomCents = Math.floor(Math.random()*103)+10;
-    const earned = randomCents/100;
-    gamePoints += earned;
-    document.getElementById("gameMessage").textContent = "✅ Correct! +" + earned.toFixed(2) + " game points!";
-  } else {
-    document.getElementById("gameMessage").textContent = "❌ Incorrect! The correct answer was " + correctAnswer;
+
+  if (!answer) {
+    document.getElementById("gameMessage").textContent =
+      "Please type your answer first.";
+    return;
   }
-  document.getElementById("gameScore").textContent = "Points: " + gamePoints.toFixed(2);
+
+  canSubmit = false;
+  input.disabled = true;
+
+  if (answer === correctAnswer) {
+    const randomCents = Math.floor(Math.random() * 103) + 10;
+    const earned = randomCents / 100;
+
+    gamePoints += earned;
+
+    document.getElementById("gameMessage").textContent =
+      "✅ Correct! +" + earned.toFixed(2) + " game points!";
+  } else {
+    document.getElementById("gameMessage").textContent =
+      "❌ Incorrect! The correct answer was " + correctAnswer;
+  }
+
+  document.getElementById("gameScore").textContent =
+    "Points: " + gamePoints.toFixed(2);
+
   startCooldown();
 }
+
 function startCooldown() {
   cooldownSeconds = 20;
+
   const msg = document.getElementById("gameMessage");
   msg.textContent += " Next question in " + cooldownSeconds + " seconds.";
-  cooldownTimer = setInterval(()=>{
+
+  cooldownTimer = setInterval(() => {
     cooldownSeconds--;
-    if (cooldownSeconds > 0) msg.textContent = msg.textContent.replace(/\d+ seconds\./,cooldownSeconds+" seconds.");
-    else { clearInterval(cooldownTimer); msg.textContent = "🎮 Get ready for the next question!"; nextQuestion(); }
-  },1000);
+
+    if (cooldownSeconds > 0) {
+      msg.textContent = msg.textContent.replace(
+        /\d+ seconds\./,
+        cooldownSeconds + " seconds."
+      );
+    } else {
+      clearInterval(cooldownTimer);
+      msg.textContent = "🎮 Get ready for the next question!";
+      nextQuestion();
+    }
+  }, 1000);
 }
+
 function closeGame() {
-  clearInterval(cooldownTimer); canSubmit = false;
+  clearInterval(cooldownTimer);
+  canSubmit = false;
+
   document.getElementById("gameArea").style.display = "none";
   document.querySelector(".game-grid").style.display = "grid";
 }
 
-// Restore an existing signed-in session on page load.
-async function checkSession() {
-  const {data,error} = await db.auth.getSession();
-  if (error) { showMessage(error.message,"#ff9aaa"); return; }
-  if (data.session) await showDashboard(data.session.user);
+// ==================================
+// LOGOUT AND SESSION RESTORE
+// ==================================
+async function logout() {
+  clearInterval(cooldownTimer);
+  await db.auth.signOut();
+
+  document.getElementById("dashboard").style.display = "none";
+  document.getElementById("authSection").style.display = "block";
+  document.getElementById("adminPanel").classList.add("hidden");
+
+  document.getElementById("authForm").reset();
+  showLogin();
+  showMessage("You have been logged out.");
 }
+
+async function checkSession() {
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    showMessage(error.message, "#ff9aaa");
+    return;
+  }
+
+  if (data.session) {
+    await showDashboard(data.session.user);
+  }
+}
+
 checkSession();
 </script>
 </body>
