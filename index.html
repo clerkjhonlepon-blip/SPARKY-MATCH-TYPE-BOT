@@ -539,57 +539,6 @@ showMessage(error.message||"Unable to verify account approval.","#ff9aaa");
 
 }
 
-<div id="cashOutSection" class="cashout-page">
-
-  <div class="cashout-header">
-    <button onclick="closeCashOut()" class="back-btn">←</button>
-    <div>
-      <h2>Cash Out 💸</h2>
-      <p>Withdraw your available rewards</p>
-    </div>
-  </div>
-
-  <div class="cashout-balance">
-    <p>AVAILABLE BALANCE</p>
-    <h1 id="cashOutBalance">₱0.00</h1>
-    <span>SMTB Rewards Wallet 💜</span>
-  </div>
-
-  <div class="cashout-form">
-    <h3>Withdrawal Details</h3>
-
-    <label>Amount to withdraw</label>
-    <div class="amount-box">
-      <span>₱</span>
-      <input type="number" id="cashOutAmount"
-        placeholder="0.00" min="1" step="0.01">
-    </div>
-
-    <label>Payment Method</label>
-    <select id="cashOutMethod">
-      <option value="">Choose payment method</option>
-      <option value="GCash">GCash</option>
-      <option value="Maya">Maya</option>
-    </select>
-
-    <label>Account Name</label>
-    <input type="text" id="cashOutName"
-      placeholder="Full name">
-
-    <label>Account Number</label>
-    <input type="text" id="cashOutNumber"
-      placeholder="Mobile number">
-
-    <button class="cashout-submit" onclick="submitCashOut()">
-      💸 SUBMIT CASH-OUT REQUEST
-    </button>
-
-    <p class="cashout-note">
-      Your withdrawal request will be reviewed by the admin.
-    </p>
-  </div>
-
-</div>
 
 // ==================================
 // ADMIN MEMBER LIST
@@ -1094,6 +1043,59 @@ function closeCashOut() {
     document.getElementById("cashOutSection").style.display = "none";
 }
 </script>
+   
+<div id="cashOutSection" class="cashout-page">
+
+  <div class="cashout-header">
+    <button onclick="closeCashOut()" class="back-btn">←</button>
+    <div>
+      <h2>Cash Out 💸</h2>
+      <p>Withdraw your available rewards</p>
+    </div>
+  </div>
+
+  <div class="cashout-balance">
+    <p>AVAILABLE BALANCE</p>
+    <h1 id="cashOutBalance">₱0.00</h1>
+    <span>SMTB Rewards Wallet 💜</span>
+  </div>
+
+  <div class="cashout-form">
+    <h3>Withdrawal Details</h3>
+
+    <label>Amount to withdraw</label>
+    <div class="amount-box">
+      <span>₱</span>
+      <input type="number" id="cashOutAmount"
+        placeholder="0.00" min="1" step="0.01">
+    </div>
+
+    <label>Payment Method</label>
+    <select id="cashOutMethod">
+      <option value="">Choose payment method</option>
+      <option value="GCash">GCash</option>
+      <option value="Maya">Maya</option>
+    </select>
+
+    <label>Account Name</label>
+    <input type="text" id="cashOutName"
+      placeholder="Full name">
+
+    <label>Account Number</label>
+    <input type="text" id="cashOutNumber"
+      placeholder="Mobile number">
+
+    <button class="cashout-submit" onclick="submitCashOut()">
+      💸 SUBMIT CASH-OUT REQUEST
+    </button>
+
+    <p class="cashout-note">
+      Your withdrawal request will be reviewed by the admin.
+    </p>
+  </div>
+
+</div>
+
 </body>
     
 <!-- CASH OUT SECTION -->
