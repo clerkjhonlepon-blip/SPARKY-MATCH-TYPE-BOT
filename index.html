@@ -76,6 +76,24 @@ input:focus{border-color:#f044dc;box-shadow:0 0 0 3px #d84cff33}
     </header>
     <div class="points-card"><small>YOUR TOTAL POINTS</small><h1 id="userPoints">0</h1><p>✨ Keep playing and collecting points!</p></div>
 
+<!-- ADMIN MEMBERS PANEL -->
+<div id="adminPanel" class="hidden">
+  <h3 class="section-title">🔐 ADMIN CONTROL PANEL</h3>
+
+  <div class="points-card">
+    <h3>👑 Super Admin</h3>
+    <p>Manage SMTB member registrations</p>
+    <button type="button" class="main-btn"
+      onclick="loadAdminMembers()">
+      🔄 REFRESH MEMBERS
+    </button>
+  </div>
+
+  <div id="adminMembers">
+    <p>Loading members...</p>
+  </div>
+</div>
+
     <h3 class="section-title">🎮 Choose Your Game</h3>
     <div class="game-grid">
       <button type="button" onclick="openGame('number-letter')">🔢<b>Number &amp; Letter</b><small>Scramble Game</small></button>
@@ -181,7 +199,16 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
 // ==================================
 // USER DASHBOARD
 // ==================================
+const adminPanel = document.getElementById("adminPanel");
 
+adminPanel.classList.toggle(
+  "hidden",
+  user.id !== ADMIN_ID
+);
+
+if (user.id === ADMIN_ID) {
+  await loadAdminMembers();
+}
 async function showDashboard(user) {
   const authSection = document.getElementById("authSection");
   const dashboard = document.getElementById("dashboard");
@@ -254,6 +281,83 @@ async function showDashboard(user) {
       "#ff9aaa"
     );
   }
+}
+
+const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
+
+async function loadAdminMembers() {
+  const container = document.getElementById("adminMembers");
+  container.textContent = "Loading members...";
+
+  const { data, error } = await db.rpc("admin_list_members");
+
+  if (error) {
+    container.textContent = "Unable to load members: " + error.message;
+    return;
+  }
+
+  container.replaceChildren();
+
+  if (!data || data.length === 0) {
+    container.textContent = "No members found.";
+    return;
+  }
+
+  data.forEach(member => {
+    const card = document.createElement("div");
+    card.style.cssText =
+      "background:#291052;border:1px solid #9f55ff;" +
+      "padding:14px;margin:10px 0;border-radius:14px;text-align:left;";
+
+    const info = document.createElement("p");
+    info.textContent =
+      "Username: " + member.username +
+      "\nFull Name: " + (member.full_name || "N/A") +
+      "\nReferral: " + (member.referral_code || "N/A") +
+      "\nUpline: " + (member.upline_username || "N/A") +
+      "\nStatus: " + member.status;
+
+    info.style.whiteSpace = "pre-line";
+    card.appendChild(info);
+
+    if (member.status === "pending") {
+      ["approved", "rejected"].forEach(status => {
+        const btn = document.createElement("button");
+        btn.textContent =
+          status === "approved" ? "✅ APPROVE" : "❌ REJECT";
+
+        btn.style.cssText =
+          "padding:11px;margin:5px;border:0;border-radius:9px;" +
+          "color:white;background:" +
+          (status === "approved" ? "#168b62" : "#b52d59");
+
+        btn.onclick = async () => {
+          if (!confirm("Are you sure you want to " + status +
+              " this member?")) return;
+
+          const { error } = await db.rpc(
+            "admin_set_member_status",
+            {
+              p_member_id: member.member_id,
+              p_status: status
+            }
+          );
+
+          if (error) {
+            alert(error.message);
+            return;
+          }
+
+          alert("Member " + status + " successfully!");
+          loadAdminMembers();
+        };
+
+        card.appendChild(btn);
+      });
+    }
+
+    container.appendChild(card);
+  });
 }
 
 // ==================================
