@@ -159,9 +159,22 @@ SUBMIT ANSWER
 
 </section>
 </div>
-    
+   
   
 <script>
+    
+function openCashOut() {
+    document.getElementById("cashOutSection").style.display = "block";
+}
+
+function closeCashOut() {
+    document.getElementById("cashOutSection").style.display = "none";
+}
+
+function submitCashOut() {
+    alert("Cash-out database connection is not yet ready.");
+}
+
 // ==================================
 // SUPABASE CONFIGURATION
 // ==================================
@@ -891,4 +904,56 @@ function openCashOut() {
 }
 </script>
 </body>
+    
+<!-- CASH OUT SECTION -->
+<div id="cashOutSection" style="display:none; padding:20px;">
+
+  <h2>💸 CASH OUT</h2>
+  <p>Request your points withdrawal.</p>
+
+  <div class="cashout-card">
+    <p>AVAILABLE BALANCE</p>
+    <h1 id="cashOutBalance">₱0.00</h1>
+  </div>
+
+  <label>Withdrawal Amount (₱)</label>
+  <input
+    type="number"
+    id="cashOutAmount"
+    placeholder="Enter amount"
+    min="1"
+    step="0.01"
+  >
+
+  <label>Payment Method</label>
+  <select id="cashOutMethod">
+    <option value="">Select payment method</option>
+    <option value="GCash">GCash</option>
+    <option value="Maya">Maya</option>
+  </select>
+
+  <label>Account Name</label>
+  <input
+    type="text"
+    id="cashOutName"
+    placeholder="Enter account name"
+  >
+
+  <label>Account Number</label>
+  <input
+    type="text"
+    id="cashOutNumber"
+    placeholder="Enter account number"
+  >
+
+  <button type="button" onclick="submitCashOut()">
+    SUBMIT CASH-OUT REQUEST
+  </button>
+
+  <button type="button" onclick="closeCashOut()">
+    BACK TO DASHBOARD
+  </button>
+
+</div>
+
 </html>
