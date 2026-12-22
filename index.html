@@ -1067,7 +1067,29 @@ async function openCashOut() {
 
     section.style.display = "block";
 
-    await updateCashOutBalance();
+    await updateCashOutBalance();  
+}
+   async function updateCashOutBalance() {
+    const { data: { user }, error: authError } =
+        await db.auth.getUser();
+
+    if (authError || !user) return;
+
+    const { data, error } = await db
+        .from("profiles")
+        .select("points")
+        .eq("id", user.id)
+        .single();
+
+    if (error) {
+        console.error(error);
+        return;
+    }
+
+    const balance = Number(data.points || 0);
+
+    document.getElementById("cashOutBalance").textContent =
+        "₱" + balance.toFixed(2);
 }
 </script>
    
