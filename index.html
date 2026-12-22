@@ -1052,15 +1052,7 @@ await showDashboard(data.session.user);
 
 }
 
-function openCashOut() {
-    const section = document.getElementById("cashOutSection");
 
-    if (section) {
-        section.style.display = "block";
-    } else {
-        alert("Cash Out section not found!");
-    }
-}
 
 async function openCashOut() {
     const section = document.getElementById("cashOutSection");
@@ -1129,7 +1121,6 @@ async function openCashOut() {
 </body>
     
 <!-- CASH OUT SECTION -->
-<div id="cashOutSection" style="display:none; padding:20px;">
 
   <h2>💸 CASH OUT</h2>
   <p>Request your points withdrawal.</p>
@@ -1137,7 +1128,6 @@ async function openCashOut() {
   <div class="cashout-card">
     <p>AVAILABLE BALANCE</p>
     <h1 id="cashOutBalance">₱0.00</h1>
-  </div>
 
   <label>Withdrawal Amount (₱)</label>
   <input
