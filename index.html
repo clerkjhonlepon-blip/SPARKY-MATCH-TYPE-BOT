@@ -287,78 +287,88 @@ const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
 
 async function loadAdminMembers() {
   const container = document.getElementById("adminMembers");
-  container.textContent = "Loading members...";
 
-  const { data, error } = await db.rpc("admin_list_members");
+// ==================================
+// USER DASHBOARD
+// ==================================
 
-  if (error) {
-    container.textContent = "Unable to load members: " + error.message;
-    return;
-  }
+const ADMIN_ID = "55377f3b-4281-46df-bdb8-d6d9f8881363";
 
-  container.replaceChildren();
+async function showDashboard(user) {
+  const authSection = document.getElementById("authSection");
+  const dashboard = document.getElementById("dashboard");
+  const adminPanel = document.getElementById("adminPanel");
 
-  if (!data || data.length === 0) {
-    container.textContent = "No members found.";
-    return;
-  }
+  dashboard.style.display = "none";
+  authSection.style.display = "block";
 
-  data.forEach(member => {
-    const card = document.createElement("div");
-    card.style.cssText =
-      "background:#291052;border:1px solid #9f55ff;" +
-      "padding:14px;margin:10px 0;border-radius:14px;text-align:left;";
+  showMessage("Checking account approval...");
 
-    const info = document.createElement("p");
-    info.textContent =
-      "Username: " + member.username +
-      "\nFull Name: " + (member.full_name || "N/A") +
-      "\nReferral: " + (member.referral_code || "N/A") +
-      "\nUpline: " + (member.upline_username || "N/A") +
-      "\nStatus: " + member.status;
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("username, full_name, points, status")
+      .eq("id", user.id)
+      .maybeSingle();
 
-    info.style.whiteSpace = "pre-line";
-    card.appendChild(info);
+    if (error) throw error;
 
-    if (member.status === "pending") {
-      ["approved", "rejected"].forEach(status => {
-        const btn = document.createElement("button");
-        btn.textContent =
-          status === "approved" ? "✅ APPROVE" : "❌ REJECT";
-
-        btn.style.cssText =
-          "padding:11px;margin:5px;border:0;border-radius:9px;" +
-          "color:white;background:" +
-          (status === "approved" ? "#168b62" : "#b52d59");
-
-        btn.onclick = async () => {
-          if (!confirm("Are you sure you want to " + status +
-              " this member?")) return;
-
-          const { error } = await db.rpc(
-            "admin_set_member_status",
-            {
-              p_member_id: member.member_id,
-              p_status: status
-            }
-          );
-
-          if (error) {
-            alert(error.message);
-            return;
-          }
-
-          alert("Member " + status + " successfully!");
-          loadAdminMembers();
-        };
-
-        card.appendChild(btn);
-      });
+    if (!data) {
+      throw new Error("Profile not found. Contact admin.");
     }
 
-    container.appendChild(card);
-  });
+    const status = (data.status || "pending").toLowerCase();
+
+    if (status !== "approved") {
+      await db.auth.signOut();
+
+      showMessage(
+        status === "pending"
+          ? "⏳ Waiting for admin approval."
+          : "❌ Account not approved. Contact admin.",
+        "#ffd477"
+      );
+
+      return;
+    }
+
+    const username =
+      data.username || data.full_name || user.email || "User";
+
+    document.getElementById("welcomeText").textContent =
+      "Hello, " + username + "! 💗";
+
+    document.getElementById("userPoints").textContent =
+      data.points ?? 0;
+
+    // ADMIN PANEL VISIBILITY
+    adminPanel.classList.toggle(
+      "hidden",
+      user.id !== ADMIN_ID
+    );
+
+    // LOAD MEMBERS FOR SUPER ADMIN ONLY
+    if (user.id === ADMIN_ID) {
+      await loadAdminMembers();
+    }
+
+    showMessage("");
+    authSection.style.display = "none";
+    dashboard.style.display = "block";
+
+  } catch (error) {
+    await db.auth.signOut();
+
+    dashboard.style.display = "none";
+    authSection.style.display = "block";
+
+    showMessage(
+      error.message || "Unable to verify account approval.",
+      "#ff9aaa"
+    );
+  }
 }
+
 
 // ==================================
 // GAMES (existing front-end game flow)
