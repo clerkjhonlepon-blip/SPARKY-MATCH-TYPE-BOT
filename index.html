@@ -152,14 +152,15 @@ SUBMIT ANSWER
 <button type="button" onclick="comingSoon('My Profile')">👤 My Profile</button>
 <button type="button" onclick="comingSoon('Scores & History')">🏆 Scores &amp; History</button>
 <button type="button" onclick="comingSoon('Cash In')">💰 Cash In</button>
-<button type="button" onclick="comingSoon('Cash Out')">💸 Cash Out</button>
+<button type="button" onclick="openCashOut()">💸 Cash Out</button>
 </div>
 
 <button type="button" class="main-btn logout" onclick="logout()">LOG OUT</button>
 
 </section>
 </div>
-
+    
+  
 <script>
 // ==================================
 // SUPABASE CONFIGURATION
@@ -885,7 +886,9 @@ await showDashboard(data.session.user);
 }
 
 checkSession();
-
+function openCashOut() {
+    alert("CASH OUT PAGE 💸");
+}
 </script>
 </body>
 </html>
