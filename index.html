@@ -1067,6 +1067,9 @@ async function openCashOut() {
 
     section.style.display = "block";
 
+    const balanceElement = document.getElementById("cashOutBalance");
+    balanceElement.textContent = "Loading...";
+
     await updateCashOutBalance();
 }
 </script>
