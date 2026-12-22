@@ -181,25 +181,80 @@ document.getElementById("authForm").addEventListener("submit", async function(e)
 // ==================================
 // USER DASHBOARD
 // ==================================
+
 async function showDashboard(user) {
-  document.getElementById("authSection").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
-  const {data,error} = await db.from("profiles").select("username, full_name, points").eq("id",user.id).maybeSingle();
-  const username = data?.username || data?.full_name || user.email || "User";
-  document.getElementById("welcomeText").textContent = "Hello, " + username + "! 💗";
-  document.getElementById("userPoints").textContent = data?.points ?? 0;
-  if (error) console.error("Profile error:",error.message);
+  const authSection = document.getElementById("authSection");
+  const dashboard = document.getElementById("dashboard");
+
+  // Hide dashboard until approval is verified
+  dashboard.style.display = "none";
+  authSection.style.display = "block";
+
+  showMessage("Checking account approval...");
+
+  try {
+    const { data, error } = await db
+      .from("profiles")
+      .select("username, full_name, points, status")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    if (error) throw error;
+
+    if (!data) {
+      throw new Error("Profile not found. Please contact the admin.");
+    }
+
+    const status = (data.status || "pending").toLowerCase();
+
+    if (status !== "approved") {
+      await db.auth.signOut();
+
+      if (status === "pending") {
+        showMessage(
+          "⏳ Your account is waiting for admin approval.",
+          "#ffd477"
+        );
+      } else if (status === "rejected") {
+        showMessage(
+          "❌ Your registration was rejected. Please contact the admin.",
+          "#ff9aaa"
+        );
+      } else {
+        showMessage(
+          "Account status is not valid. Please contact the admin.",
+          "#ff9aaa"
+        );
+      }
+
+      return;
+    }
+
+    const username =
+      data.username || data.full_name || user.email || "User";
+
+    document.getElementById("welcomeText").textContent =
+      "Hello, " + username + "! 💗";
+
+    document.getElementById("userPoints").textContent =
+      data.points ?? 0;
+
+    showMessage("");
+    authSection.style.display = "none";
+    dashboard.style.display = "block";
+
+  } catch (error) {
+    await db.auth.signOut();
+
+    dashboard.style.display = "none";
+    authSection.style.display = "block";
+
+    showMessage(
+      error.message || "Unable to verify account approval.",
+      "#ff9aaa"
+    );
+  }
 }
-async function logout() {
-  clearInterval(cooldownTimer);
-  const {error} = await db.auth.signOut();
-  if (error) { alert(error.message); return; }
-  document.getElementById("dashboard").style.display = "none";
-  document.getElementById("authSection").style.display = "block";
-  document.getElementById("authForm").reset();
-  showLogin();
-}
-function comingSoon(section) { alert(section + " is coming soon! 💗"); }
 
 // ==================================
 // GAMES (existing front-end game flow)
