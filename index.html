@@ -10,428 +10,229 @@
 :root{--pink:#f044dc;--purple:#8d35ff;--deep:#10052f;--light:#f5eaff}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;padding:18px 12px;display:flex;align-items:center;justify-content:center;font-family:Arial,sans-serif;color:white;background:radial-gradient(ellipse at 15% 10%,#3d1688,transparent 35%),radial-gradient(ellipse at 90% 85%,#5c168d,transparent 35%),linear-gradient(135deg,#08051f,#17043e 55%,#08051f)}
+.sparkle-bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.sparkle{position:absolute;color:#f5caff;text-shadow:0 0 8px #e879ff,0 0 18px #a64dff;animation:floatSparkle 7s ease-in-out infinite;opacity:.65}
+.sparkle:nth-child(1){left:7%;top:12%;font-size:24px;animation-delay:-1s}.sparkle:nth-child(2){left:82%;top:17%;font-size:17px;animation-delay:-4s}.sparkle:nth-child(3){left:22%;top:72%;font-size:19px;animation-delay:-2s}.sparkle:nth-child(4){left:91%;top:67%;font-size:26px;animation-delay:-5s}.sparkle:nth-child(5){left:53%;top:8%;font-size:14px;animation-delay:-3s}.sparkle:nth-child(6){left:68%;top:88%;font-size:21px;animation-delay:-6s}.sparkle:nth-child(7){left:3%;top:46%;font-size:15px;animation-delay:-2.5s}.sparkle:nth-child(8){left:44%;top:91%;font-size:16px;animation-delay:-4.5s}
+@keyframes floatSparkle{0%,100%{transform:translateY(0) rotate(0);opacity:.25}50%{transform:translateY(-18px) rotate(35deg);opacity:.9}}
+.container,.page,.cash-page{position:relative;z-index:1}
 .container{width:100%;max-width:460px;padding:17px;border:1px solid #a94cff;border-radius:25px;background:linear-gradient(145deg,rgba(29,9,72,.97),rgba(11,5,39,.98));box-shadow:0 0 18px #a52dff,0 0 48px #7023c866}
-.hero{height:145px;border-radius:17px;overflow:hidden;margin-bottom:16px;border:1px solid #b85aff;background:#17063e}
-.hero img{width:100%;height:100%;object-fit:cover}
-.logo{text-align:center;font-size:34px;margin:5px}
-h1{text-align:center;font-size:21px}
-.subtitle{text-align:center;color:#d8c0ff;font-size:12px;margin-bottom:20px}
-.tabs{display:flex;gap:9px;margin-bottom:15px}
-.tabs button{flex:1;padding:12px;border:1px solid #b85aff;border-radius:12px;background:#291052;color:white;font-weight:bold}
-.tabs button.active{background:linear-gradient(100deg,var(--pink),var(--purple))}
+.hero{height:145px;border-radius:17px;overflow:hidden;margin-bottom:16px;border:1px solid #b85aff;background:#17063e}.hero img{width:100%;height:100%;object-fit:cover}
+.logo{text-align:center;font-size:34px;margin:5px}h1{text-align:center;font-size:21px}.subtitle{text-align:center;color:#d8c0ff;font-size:12px;margin-bottom:20px}
+.tabs{display:flex;gap:9px;margin-bottom:15px}.tabs button{flex:1;padding:12px;border:1px solid #b85aff;border-radius:12px;background:#291052;color:white;font-weight:bold}.tabs button.active{background:linear-gradient(100deg,var(--pink),var(--purple))}
 input,select{width:100%;padding:13px;margin:7px 0;border:1px solid #d6a7ff;border-radius:11px;outline:none;font-size:14px;background:#fffaff;color:#291044}
 .main-btn{width:100%;padding:14px;margin-top:10px;background:linear-gradient(100deg,var(--pink),var(--purple));border:1px solid #f7a8ff;border-radius:12px;color:white;font-weight:bold;cursor:pointer}
-button:disabled{opacity:.5;cursor:not-allowed}
-.message{text-align:center;font-size:13px;margin-top:13px;overflow-wrap:anywhere}
-.dashboard{display:none;text-align:center}
-.dash-header{display:flex;justify-content:space-between;align-items:center;text-align:left;margin:4px 0 18px;padding:12px;border:1px solid #7133d9;border-radius:15px;background:linear-gradient(110deg,#210954,#351071)}
-.dash-header h2{margin:5px 0}.dash-header p{font-size:13px;color:#e0caff;margin:4px 0}
-.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#7b35ff);display:grid;place-items:center;font-size:26px;border:2px solid #e4b6ff}
-.points-card{background:linear-gradient(115deg,#e33bd4,#8b39f4 65%,#4d5bff);padding:20px;border-radius:17px;text-align:left;margin-bottom:20px;border:1px solid #f5aaff}
-.points-card h1{font-size:35px;margin:10px 0;text-align:left}.points-card p{font-size:12px}
-.section-title{text-align:left;font-size:17px;margin:20px 0 12px}
-.game-grid,.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.game-grid button{background:linear-gradient(145deg,#fff,#ead7ff);color:#451078;border:1px solid #e7baff;border-radius:14px;padding:16px 6px;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.game-grid b{font-size:12px}.game-grid small{font-size:11px;color:#8050a8}
+button:disabled{opacity:.5;cursor:not-allowed}.message{text-align:center;font-size:13px;margin-top:13px;overflow-wrap:anywhere}
+.dashboard{display:none;text-align:center}.dash-header{display:flex;justify-content:space-between;align-items:center;text-align:left;margin:4px 0 18px;padding:12px;border:1px solid #7133d9;border-radius:15px;background:linear-gradient(110deg,#210954,#351071)}
+.dash-header h2{margin:5px 0}.dash-header p{font-size:13px;color:#e0caff;margin:4px 0}.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,var(--pink),#7b35ff);display:grid;place-items:center;font-size:26px;border:2px solid #e4b6ff}
+.points-card{background:linear-gradient(115deg,#e33bd4,#8b39f4 65%,#4d5bff);padding:20px;border-radius:17px;text-align:left;margin-bottom:20px;border:1px solid #f5aaff}.points-card h1{font-size:35px;margin:10px 0;text-align:left}.points-card p{font-size:12px}
+.section-title{text-align:left;font-size:17px;margin:20px 0 12px}.game-grid,.menu-list{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.game-grid button{background:linear-gradient(145deg,#fff,#ead7ff);color:#451078;border:1px solid #e7baff;border-radius:14px;padding:16px 6px;font-size:24px;display:flex;flex-direction:column;align-items:center;gap:8px}.game-grid b{font-size:12px}.game-grid small{font-size:11px;color:#8050a8}
 .menu-list button{background:linear-gradient(135deg,#fff,#ead7ff);color:#4b167d;border:1px solid #e5b6ff;padding:14px 9px;border-radius:12px;text-align:left;font-weight:bold;font-size:12px}
-.logout{background:#32105e;border:1px solid #b96bff}
-#gameArea{display:none;padding:15px;margin:12px 0 20px;border:1px solid #9f55ff;border-radius:15px;background:#1b0a45}
-#gameArea h2{overflow-wrap:anywhere;font-size:19px}
-#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:bold}
+.logout{background:#32105e;border:1px solid #b96bff}#gameArea{display:none;padding:15px;margin:12px 0 20px;border:1px solid #9f55ff;border-radius:15px;background:#1b0a45}
+#gameArea h2{overflow-wrap:anywhere;font-size:19px}#gameArea button{width:100%;padding:12px;margin-top:9px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:bold}
 #gameMessage,#gameScore{font-size:13px;color:#f4d9ff;overflow-wrap:anywhere}
 .admin-member,.feature-card{background:#291052;border:1px solid #9f55ff;border-radius:12px;padding:13px;margin:10px 0;text-align:left;font-size:13px;overflow-wrap:anywhere}
-.admin-member button{padding:9px;margin:8px 5px 0 0;border:0;border-radius:8px;color:white;background:#8d35ff;font-weight:bold}
-.admin-member button.reject{background:#b52e65}
+.admin-member button{padding:9px;margin:8px 5px 0 0;border:0;border-radius:8px;color:white;background:#8d35ff;font-weight:bold}.admin-member button.reject{background:#b52e65}
 .page{display:none;width:100%;max-width:460px;padding:20px;border:1px solid #b85aff;border-radius:20px;background:linear-gradient(145deg,#291052,#10052f);color:white}
-.page h2{color:#f3baff}
-.back{background:#ead7ff;color:#451078;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin-bottom:14px}
+.page h2{color:#f3baff}.back{background:#ead7ff;color:#451078;border:0;border-radius:9px;padding:11px 15px;font-weight:bold;margin-bottom:14px}
 .cash-page{display:none;width:100%;max-width:460px;min-height:100vh;padding:20px 15px;background:#fff5fc;color:#54245f;border-radius:18px}
-.cash-page h2,.cash-page h3{color:#8527a8}
-.cash-balance{background:linear-gradient(135deg,#a72ed0,#ed68b7);padding:22px;border-radius:20px;color:white;margin:18px 0}
-.cash-balance h1{text-align:left;font-size:34px}
-.cash-form{background:white;padding:18px;border-radius:18px;box-shadow:0 5px 20px #ead9ed}
-.cash-form label{display:block;color:#67436f;font-size:13px;font-weight:bold;margin-top:12px}
+.cash-page h2,.cash-page h3{color:#8527a8}.cash-balance{background:linear-gradient(135deg,#a72ed0,#ed68b7);padding:22px;border-radius:20px;color:white;margin:18px 0}.cash-balance h1{text-align:left;font-size:34px}
+.cash-form{background:white;padding:18px;border-radius:18px;box-shadow:0 5px 20px #ead9ed}.cash-form label{display:block;color:#67436f;font-size:13px;font-weight:bold;margin-top:12px}
 .cash-submit{width:100%;padding:15px;margin-top:15px;border:0;border-radius:12px;background:linear-gradient(135deg,#a72ed0,#ed68b7);color:white;font-weight:bold}
-.cash-note{font-size:11px;color:#987b9e;text-align:center}
-.cash-item{background:#f4e7ff;border-radius:11px;padding:12px;margin:9px 0;font-size:12px;overflow-wrap:anywhere;white-space:pre-line}
-.cashout-admin-card{background:#291052;border:1px solid #b85aff;border-radius:14px;padding:14px;margin:12px 0;text-align:left;font-size:13px;overflow-wrap:anywhere}
-.cashout-admin-card p{white-space:pre-line;line-height:1.5}
+.cash-note{font-size:11px;color:#987b9e;text-align:center}.cash-item{background:#f4e7ff;border-radius:11px;padding:12px;margin:9px 0;font-size:12px;overflow-wrap:anywhere;white-space:pre-line}
+.cashout-admin-card{background:#291052;border:1px solid #b85aff;border-radius:14px;padding:14px;margin:12px 0;text-align:left;font-size:13px;overflow-wrap:anywhere}.cashout-admin-card p{white-space:pre-line;line-height:1.5}
 .cashout-admin-card button{padding:11px;margin:7px 5px 0 0;border:0;border-radius:9px;color:white;font-weight:bold;cursor:pointer}
 .cash-approve{background:#168b61}.cash-reject{background:#b52e65}.cash-paid{background:#6336ce}
-.activation-card{background:#2b1257;border:1px solid #b85aff;border-radius:14px;padding:14px;margin:12px 0;text-align:left;font-size:13px}.activation-card button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:bold}.locked-game{opacity:.45;filter:grayscale(.7)}.cash-status{display:inline-block;padding:5px 9px;border-radius:8px;background:#7133a5;margin:6px 0;font-weight:bold}
-.hidden{display:none!important}
+.activation-card{background:#2b1257;border:1px solid #b85aff;border-radius:14px;padding:14px;margin:12px 0;text-align:left;font-size:13px}
+.activation-card button{width:100%;padding:12px;margin-top:10px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--pink),var(--purple));color:white;font-weight:bold}
+.locked-game{opacity:.45;filter:grayscale(.7)}.cash-status{display:inline-block;padding:5px 9px;border-radius:8px;background:#7133a5;margin:6px 0;font-weight:bold}
+.hidden{display:none!important}.method-option{display:flex;gap:10px;align-items:center;border:1px solid #e5c7ef;border-radius:12px;padding:12px;margin:8px 0;background:#fff}.method-option input{width:auto;margin:0}.qr-placeholder{border:2px dashed #c58bd5;border-radius:14px;padding:24px;text-align:center;background:#fff8ff;margin:12px 0;color:#8c4c9c}.receipt-preview{max-width:100%;max-height:180px;display:block;margin:10px auto;border-radius:10px}
 @media(max-width:380px){.container{padding:12px}}
 </style>
 </head>
 <body>
+<div class="sparkle-bg" aria-hidden="true"><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span><span class="sparkle">✧</span><span class="sparkle">✦</span></div>
+
 <div class="container" id="mainContainer">
   <div class="hero"><img src="smtb-banner.png" alt="SMTB Banner" onerror="this.style.display='none'"></div>
   <section id="authSection">
     <div class="logo">💜</div><h1>SPARKY MATCH & TYPE BOT</h1>
     <p class="subtitle">PLAY • MATCH • TYPE • COLLECT POINTS</p>
-    <div class="tabs">
-      <button id="loginTab" class="active" onclick="showLogin()">LOGIN</button>
-      <button id="registerTab" onclick="showRegister()">REGISTER</button>
-    </div>
+    <div class="tabs"><button id="loginTab" class="active" onclick="showLogin()">LOGIN</button><button id="registerTab" onclick="showRegister()">REGISTER</button></div>
     <form id="authForm">
-      <div id="nameFields" class="hidden">
-        <input id="fullname" placeholder="Full Name" maxlength="60">
-        <input id="username" placeholder="Username" minlength="3" maxlength="20">
-        <input id="referralCode" placeholder="Referral Code (Optional)">
-      </div>
-      <input id="email" type="email" placeholder="Email Address" required>
-      <input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
+      <div id="nameFields" class="hidden"><input id="fullname" placeholder="Full Name" maxlength="60"><input id="username" placeholder="Username" minlength="3" maxlength="20"><input id="referralCode" placeholder="Referral Code (Optional)"></div>
+      <input id="email" type="email" placeholder="Email Address" required><input id="password" type="password" placeholder="Password (minimum 8 characters)" minlength="8" required>
       <button id="submitBtn" class="main-btn" type="submit">LOGIN</button>
-    </form>
-    <p id="message" class="message" aria-live="polite"></p>
+    </form><p id="message" class="message" aria-live="polite"></p>
   </section>
 
   <section id="dashboard" class="dashboard">
-    <header class="dash-header">
-      <div><small>WELCOME TO</small><h2>🌸 SMTB</h2><p id="welcomeText">Hello, User!</p></div>
-      <div class="avatar">💜</div>
-    </header>
-    <div class="points-card"><small>YOUR TOTAL POINTS</small><h1 id="userPoints">₱0.00</h1><p>✨ Keep playing and collecting points!</p></div>
+    <header class="dash-header"><div><small>WELCOME TO</small><h2>🌸 SMTB</h2><p id="welcomeText">Hello, User!</p></div><div class="avatar">💜</div></header>
+    <div class="points-card"><small>YOUR TOTAL POINTS</small><h1 id="userPoints">₱0.00</h1><p>✨ Keep learning and collecting points!</p></div>
 
     <div id="adminPanel" class="hidden">
       <h3 class="section-title">🔐 ADMIN CONTROL PANEL</h3>
-      <div class="points-card">
-        <h3>👑 Administrator</h3><p>Manage SMTB member registrations.</p>
-        <button class="main-btn" onclick="loadAdminMembers()">🔄 REFRESH MEMBERS</button>
-      </div>
+      <div class="points-card"><h3>👑 Administrator</h3><p>Manage SMTB member registrations.</p><button class="main-btn" onclick="loadAdminMembers()">🔄 REFRESH MEMBERS</button></div>
       <div id="adminMembers">Press refresh to load members.</div>
-      <div class="points-card"><h3>🔓 FREE GAME ACCESS</h3><p>Enable or disable game access after reviewing a member request. No payment is required.</p><button class="main-btn" onclick="loadGameAccessMembers()">🔄 REFRESH GAME ACCESS</button></div><div id="gameAccessMembers">Press refresh to load game access.</div>
-      <div class="points-card">
-        <h3>💸 ADMIN CASH OUT</h3><p>Review member withdrawal requests.</p>
-        <button class="main-btn" onclick="loadAdminCashouts()">🔄 REFRESH CASH OUT REQUESTS</button>
-      </div>
-      <div id="adminCashouts">Press refresh to load withdrawal requests.</div>
+      <div class="points-card"><h3>🔓 GAME ACCESS</h3><p>Review activation requests. Demo requests do not verify payments.</p><button class="main-btn" onclick="loadGameAccessMembers()">🔄 REFRESH GAME ACCESS</button></div><div id="gameAccessMembers">Press refresh to load game access.</div>
+      <div class="points-card"><h3>💜 CASH IN DEMO REQUESTS</h3><p>Local demonstration only; no real payment is processed.</p><button class="main-btn" onclick="renderDemoCashins()">🔄 REFRESH DEMO REQUESTS</button></div><div id="adminCashins">No demo requests loaded.</div>
+      <div class="points-card"><h3>💸 ADMIN CASH OUT</h3><p>Review existing withdrawal requests.</p><button class="main-btn" onclick="loadAdminCashouts()">🔄 REFRESH CASH OUT REQUESTS</button></div><div id="adminCashouts">Press refresh to load withdrawal requests.</div>
     </div>
 
-    <div id="gameLockNotice" class="activation-card hidden"><strong>🔒 GAMES LOCKED</strong><p>Your account is approved, but game access has not been activated yet.</p><p>Ask the SMTB admin for free activation. No payment is needed.</p><button onclick="requestFreeActivation()">REQUEST FREE ACTIVATION</button></div>
+    <div id="gameLockNotice" class="activation-card hidden"><strong>🔒 GAMES LOCKED</strong><p>Your account is approved, but game access has not been activated.</p><p>Contact the SMTB administrator for account assistance.</p><button onclick="requestFreeActivation()">REQUEST GAME ACCESS</button></div>
     <h3 class="section-title">🎮 Choose Your Game</h3>
-    <div class="game-grid" id="gameGrid">
-      <button onclick="openGame('number-letter')">🔢<b>Number & Letter</b><small>Scramble Game</small></button>
-      <button onclick="openGame('scramble-letter')">🔤<b>Scramble Letter</b><small>Word Challenge</small></button>
-    </div>
-    <div id="gameArea">
-      <h3 id="gameTitle">🎮 Game</h3><p id="questionProgress">Question 0/10</p>
-      <h2 id="gameQuestion">Loading...</h2>
-      <input id="gameAnswer" placeholder="Type your answer" autocomplete="off">
-      <button id="answerBtn" onclick="submitGameAnswer()">SUBMIT ANSWER</button>
-      <p id="gameMessage"></p><p id="gameScore">Correct: 0/10</p>
-      <button onclick="closeGame()">⬅ Back to Games</button>
-    </div>
+    <div class="game-grid" id="gameGrid"><button onclick="openGame('number-letter')">🔢<b>Number & Letter</b><small>Scramble Game</small></button><button onclick="openGame('scramble-letter')">🔤<b>Scramble Letter</b><small>Word Challenge</small></button></div>
+    <div id="gameArea"><h3 id="gameTitle">🎮 Game</h3><p id="questionProgress">Question 0/10</p><h2 id="gameQuestion">Loading...</h2><input id="gameAnswer" placeholder="Type your answer" autocomplete="off"><button id="answerBtn" onclick="submitGameAnswer()">SUBMIT ANSWER</button><p id="gameMessage"></p><p id="gameScore">Correct: 0/10</p><button onclick="closeGame()">⬅ Back to Games</button></div>
     <h3 class="section-title">👤 Account Menu</h3>
     <div class="menu-list">
-      <button onclick="openProfile()">👤 My Profile</button>
-      <button onclick="openHistory()">🏆 Scores & History</button>
-      <button onclick="requestFreeActivation()">🔓 Game Access</button>
+      <button onclick="openProfile()">👤 My Profile</button><button onclick="openHistory()">🏆 Scores & History</button>
+      <button onclick="openCashIn()">💜 Cash In</button><button onclick="requestFreeActivation()">🔓 Game Access</button>
       <button onclick="openCashOut()">💸 Cash Out</button>
-    </div>
-    <button class="main-btn logout" onclick="logout()">LOG OUT</button>
+    </div><button class="main-btn logout" onclick="logout()">LOG OUT</button>
   </section>
 </div>
 
-<section id="profileSection" class="page">
-  <button class="back" onclick="backToDashboard()">← BACK</button><h2>👤 MY PROFILE</h2><div id="profileDetails">Loading...</div>
+<section id="profileSection" class="page"><button class="back" onclick="backToDashboard()">← BACK</button><h2>👤 MY PROFILE</h2><div id="profileDetails">Loading...</div></section>
+<section id="historySection" class="page"><button class="back" onclick="backToDashboard()">← BACK</button><h2>🏆 SCORES & HISTORY</h2><div id="historyDetails">Loading...</div></section>
+
+<section id="cashInSection" class="cash-page">
+  <button class="back" onclick="closeCashIn()">← BACK</button><h2>Cash In 💜</h2><p>Payment form preview — DEMO MODE</p>
+  <div class="cash-balance"><small>DEMO WALLET BALANCE</small><h1 id="cashInBalance">₱0.00</h1><p>No real funds are stored in this demo.</p></div>
+  <div class="cash-form">
+    <h3>1. Choose a method</h3>
+    <label class="method-option"><input type="radio" name="cashInMethod" value="GCash" onchange="showCashInQR()"> <strong>GCash</strong></label>
+    <label class="method-option"><input type="radio" name="cashInMethod" value="Maya" onchange="showCashInQR()"> <strong>Maya</strong></label>
+    <div id="cashInQR" class="qr-placeholder">✧<br><strong>Select GCash or Maya</strong><br><small>QR code placeholder only — no payment can be made here.</small></div>
+    <label for="cashInAmount">Amount (demo only)</label><input id="cashInAmount" type="number" min="1" step="1" placeholder="Enter demo amount">
+    <label for="cashInReference">Reference number (demo)</label><input id="cashInReference" maxlength="50" placeholder="Enter sample reference number">
+    <label for="cashInReceipt">Receipt screenshot (preview only)</label><input id="cashInReceipt" type="file" accept="image/*" onchange="previewReceipt(event)">
+    <img id="receiptPreview" class="receipt-preview hidden" alt="Receipt preview">
+    <button class="cash-submit" id="cashInSubmit" onclick="submitDemoCashIn()">SUBMIT DEMO REQUEST</button>
+    <p class="cash-note">Demo only. Do not send money. The image is previewed in your browser and is not uploaded or stored. Submitting this form does not prove payment or unlock games.</p>
+  </div>
+  <h3>📋 My Demo Requests</h3><div id="cashInHistory">No demo requests yet.</div>
 </section>
-<section id="historySection" class="page">
-  <button class="back" onclick="backToDashboard()">← BACK</button><h2>🏆 SCORES & HISTORY</h2><div id="historyDetails">Loading...</div>
-</section>
+
 <section id="cashOutSection" class="cash-page">
   <button class="back" onclick="closeCashOut()">← BACK</button><h2>Cash Out 💸</h2><p>SMTB Rewards Wallet</p>
   <div class="cash-balance"><small>AVAILABLE BALANCE</small><h1 id="cashOutBalance">₱0.00</h1></div>
-  <div class="cash-form">
-    <h3>Withdrawal Request</h3>
-    <label>Amount (whole points)</label><input type="number" id="cashOutAmount" min="1" step="1" placeholder="Whole amount">
+  <div class="cash-form"><h3>Withdrawal Request</h3><label>Amount (whole points)</label><input type="number" id="cashOutAmount" min="1" step="1" placeholder="Whole amount">
     <label>Payment Method</label><select id="cashOutMethod"><option value="">Choose method</option><option value="GCash">GCash</option><option value="Maya">Maya</option></select>
-    <label>Account Name</label><input id="cashOutName" placeholder="Full name">
-    <label>Account Number</label><input id="cashOutNumber" placeholder="Mobile number">
+    <label>Account Name</label><input id="cashOutName" placeholder="Full name"><label>Account Number</label><input id="cashOutNumber" placeholder="Mobile number">
     <button class="cash-submit" id="cashOutButton" onclick="submitCashOut()">SUBMIT REQUEST</button>
-    <p class="cash-note">Submitting a request does not transfer money. Points are deducted only after admin approval. Actual payout must be handled and confirmed by an authorized adult account holder.</p>
-  </div>
-  <h3>📋 My Cash-out Requests</h3><div id="cashOutHistory">Loading requests...</div>
+    <p class="cash-note">Submitting a request does not transfer money. Actual payout must be handled and confirmed by an authorized adult account holder.</p>
+  </div><h3>📋 My Cash-out Requests</h3><div id="cashOutHistory">Loading requests...</div>
 </section>
 
 <script>
+/* Supabase public anon key. Never put a service_role key in browser code. */
 const SUPABASE_URL = "https://xrombxhmvgfphgvetekv.supabase.co";
 const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhyb21ieGhtdmdmcGhndmV0ZWt2Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY1NTk3MjAsImV4cCI6MjExMjEzNTcyMH0.fffXCAxvHRsCAPnzklrhBvcEVvSkzPsvgye96ukJRX0";
-// Public anon/publishable key only. Never place service_role keys or payout API secrets here.
 const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
 let currentUser=null,currentBalance=0,currentMode="login",currentRoundId=null,currentGame="",cooldownTimer=null,canSubmit=false,submitting=false;
+let demoCashins=[];
 const el=id=>document.getElementById(id);
 const money=value=>"₱"+Number(value||0).toFixed(2);
 function message(text,color="#f5dfff"){el("message").textContent=text;el("message").style.color=color}
-function comingSoon(name){alert(name+" is not available yet.")}
-function setGameMessage(text){el("gameMessage").textContent=text}
 function lockGame(){canSubmit=false;el("gameAnswer").disabled=true;el("answerBtn").disabled=true}
 function unlockGame(){canSubmit=true;el("gameAnswer").disabled=false;el("answerBtn").disabled=false;el("gameAnswer").focus()}
 function clearTimer(){if(cooldownTimer){clearInterval(cooldownTimer);cooldownTimer=null}}
-function startCooldown(seconds=20){
-  clearTimer();lockGame();let remaining=Math.max(1,Number(seconds)||20);
-  function tick(){setGameMessage("⏳ Please wait "+remaining+" seconds.");remaining--;if(remaining<0){clearTimer();unlockGame();setGameMessage("💜 You can answer now!")}}
-  tick();cooldownTimer=setInterval(tick,1000);
-}
-
+function startCooldown(seconds=20){clearTimer();lockGame();let remaining=Math.max(1,Number(seconds)||20);function tick(){el("gameMessage").textContent="⏳ Please wait "+remaining+" seconds.";remaining--;if(remaining<0){clearTimer();unlockGame();el("gameMessage").textContent="💜 You can answer now!"}}tick();cooldownTimer=setInterval(tick,1000)}
 function showLogin(){currentMode="login";el("nameFields").classList.add("hidden");el("loginTab").classList.add("active");el("registerTab").classList.remove("active");el("submitBtn").textContent="LOGIN";message("")}
 function showRegister(){currentMode="register";el("nameFields").classList.remove("hidden");el("registerTab").classList.add("active");el("loginTab").classList.remove("active");el("submitBtn").textContent="CREATE ACCOUNT";message("")}
 
 el("authForm").addEventListener("submit",async e=>{
-  e.preventDefault();const btn=el("submitBtn");btn.disabled=true;message("Please wait...");
-  const email=el("email").value.trim(),password=el("password").value;
-  try{
-    if(currentMode==="register"){
-      const fullname=el("fullname").value.trim(),username=el("username").value.trim(),referral=el("referralCode").value.trim().toUpperCase();
-      if(!fullname||!username)throw new Error("Please complete your name and username.");
-      if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))throw new Error("Username must be 3-20 characters using letters, numbers or underscores.");
-      const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:fullname,username,referral_code:referral||null}}});
-      if(error)throw error;
-      if(data.session&&data.user)await showDashboard(data.user);
-      else message("Registration successful! Check your email for verification. Your account may need admin approval.","#8ff0b0");
-    }else{
-      const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await showDashboard(data.user);
-    }
-  }catch(error){message(error.message||"Something went wrong.","#ff9aaa")}finally{btn.disabled=false}
+ e.preventDefault();const btn=el("submitBtn");btn.disabled=true;message("Please wait...");
+ const email=el("email").value.trim(),password=el("password").value;
+ try{
+  if(currentMode==="register"){
+   const fullname=el("fullname").value.trim(),username=el("username").value.trim(),referral=el("referralCode").value.trim().toUpperCase();
+   if(!fullname||!username)throw new Error("Please complete your name and username.");
+   if(!/^[a-zA-Z0-9_]{3,20}$/.test(username))throw new Error("Username must be 3-20 characters using letters, numbers or underscores.");
+   const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:fullname,username,referral_code:referral||null}}});if(error)throw error;
+   if(data.session&&data.user)await showDashboard(data.user);else message("Registration successful! Check your email for verification. Your account may need admin approval.","#8ff0b0");
+  }else{const {data,error}=await db.auth.signInWithPassword({email,password});if(error)throw error;await showDashboard(data.user)}
+ }catch(error){message(error.message||"Something went wrong.","#ff9aaa")}finally{btn.disabled=false}
 });
-
-async function getProfile(){
-  if(!currentUser)throw new Error("Please log in again.");
-  const {data,error}=await db.from("profiles").select("username,full_name,points,status,referral_code,game_access").eq("id",currentUser.id).single();
-  if(error)throw error;return data;
-}
-async function refreshPoints(){
-  const profile=await getProfile();applyGameAccess(profile.game_access===true);currentBalance=Number(profile.points||0);
-  el("userPoints").textContent=money(currentBalance);el("cashOutBalance").textContent=money(currentBalance);return profile;
-}
-async function verifyAdmin(){
-  if(!currentUser)throw new Error("Not logged in.");
-  const {data,error}=await db.rpc("is_smtb_admin");if(error)throw error;if(data!==true)throw new Error("Unauthorized admin access.");return true;
-}
+async function getProfile(){if(!currentUser)throw new Error("Please log in again.");const {data,error}=await db.from("profiles").select("username,full_name,points,status,referral_code,game_access").eq("id",currentUser.id).single();if(error)throw error;return data}
+async function refreshPoints(){const profile=await getProfile();applyGameAccess(profile.game_access===true);currentBalance=Number(profile.points||0);el("userPoints").textContent=money(currentBalance);el("cashOutBalance").textContent=money(currentBalance);el("cashInBalance").textContent=money(currentBalance);return profile}
+async function verifyAdmin(){if(!currentUser)throw new Error("Not logged in.");const {data,error}=await db.rpc("is_smtb_admin");if(error)throw error;if(data!==true)throw new Error("Unauthorized admin access.");return true}
 async function showDashboard(user){
-  currentUser=user;el("dashboard").style.display="none";el("authSection").style.display="block";el("adminPanel").classList.add("hidden");message("Checking account approval...");
-  try{
-    const profile=await getProfile(),status=String(profile.status||"pending").toLowerCase();
-    if(status!=="approved"){
-      await db.auth.signOut();currentUser=null;
-      message(status==="pending"?"⏳ Your account is waiting for admin approval.":"❌ Your account is not approved.","#ffd477");return;
-    }
-    const name=profile.username||profile.full_name||user.email||"User";el("welcomeText").textContent="Hello, "+name+"! 💗";
-    applyGameAccess(profile.game_access===true);
-    currentBalance=Number(profile.points||0);el("userPoints").textContent=money(currentBalance);el("cashOutBalance").textContent=money(currentBalance);
-    const {data:isAdmin,error:adminError}=await db.rpc("is_smtb_admin");
-    if(!adminError&&isAdmin===true){el("adminPanel").classList.remove("hidden");await loadAdminMembers();await loadGameAccessMembers();await loadAdminCashouts()}
-    el("authSection").style.display="none";el("dashboard").style.display="block";message("");
-  }catch(error){
-    await db.auth.signOut();currentUser=null;el("dashboard").style.display="none";el("authSection").style.display="block";message(error.message||"Unable to verify account.","#ff9aaa");
-  }
+ currentUser=user;el("dashboard").style.display="none";el("authSection").style.display="block";el("adminPanel").classList.add("hidden");message("Checking account approval...");
+ try{
+  const profile=await getProfile(),status=String(profile.status||"pending").toLowerCase();
+  if(status!=="approved"){await db.auth.signOut();currentUser=null;message(status==="pending"?"⏳ Your account is waiting for admin approval.":"❌ Your account is not approved.","#ffd477");return}
+  const name=profile.username||profile.full_name||user.email||"User";el("welcomeText").textContent="Hello, "+name+"! 💗";
+  applyGameAccess(profile.game_access===true);currentBalance=Number(profile.points||0);el("userPoints").textContent=money(currentBalance);el("cashOutBalance").textContent=money(currentBalance);el("cashInBalance").textContent=money(currentBalance);
+  const {data:isAdmin,error:adminError}=await db.rpc("is_smtb_admin");if(!adminError&&isAdmin===true){el("adminPanel").classList.remove("hidden");await loadAdminMembers();await loadGameAccessMembers();await loadAdminCashouts();renderDemoCashins()}
+  el("authSection").style.display="none";el("dashboard").style.display="block";message("");
+ }catch(error){await db.auth.signOut();currentUser=null;el("dashboard").style.display="none";el("authSection").style.display="block";message(error.message||"Unable to verify account.","#ff9aaa")}
 }
-
 async function loadAdminMembers(){
-  const container=el("adminMembers");container.textContent="Loading members...";
-  try{
-    await verifyAdmin();const {data,error}=await db.rpc("admin_list_members");if(error)throw error;container.innerHTML="";
-    if(!data||data.length===0){container.textContent="No registered members.";return}
-    data.forEach(member=>{
-      const card=document.createElement("div");card.className="admin-member";
-      const title=document.createElement("strong");title.textContent=member.username||member.full_name||"Member";
-      const details=document.createElement("p");details.style.whiteSpace="pre-line";
-      details.textContent="Name: "+(member.full_name||"Not provided")+"\nReferral: "+(member.referral_code||"None")+"\nUpline: "+(member.upline_username||"None")+"\nStatus: "+String(member.status||"pending").toUpperCase();
-      card.append(title,details);const status=String(member.status||"pending").toLowerCase();
-      if(member.member_id!==currentUser.id&&status==="pending"){
-        const approve=document.createElement("button");approve.textContent="APPROVE";approve.onclick=()=>updateMemberStatus(member.member_id,"approved");
-        const reject=document.createElement("button");reject.textContent="REJECT";reject.className="reject";reject.onclick=()=>updateMemberStatus(member.member_id,"rejected");card.append(approve,reject);
-      }container.appendChild(card);
-    });
-  }catch(error){container.textContent="Unable to load members: "+error.message}
+ const c=el("adminMembers");c.textContent="Loading members...";
+ try{await verifyAdmin();const {data,error}=await db.rpc("admin_list_members");if(error)throw error;c.innerHTML="";if(!data?.length){c.textContent="No registered members.";return}
+ data.forEach(m=>{const card=document.createElement("div");card.className="admin-member";const t=document.createElement("strong");t.textContent=m.username||m.full_name||"Member";const p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent="Name: "+(m.full_name||"Not provided")+"\nReferral: "+(m.referral_code||"None")+"\nUpline: "+(m.upline_username||"None")+"\nStatus: "+String(m.status||"pending").toUpperCase();card.append(t,p);if(m.member_id!==currentUser.id&&String(m.status).toLowerCase()==="pending"){const a=document.createElement("button");a.textContent="APPROVE";a.onclick=()=>updateMemberStatus(m.member_id,"approved");const r=document.createElement("button");r.textContent="REJECT";r.className="reject";r.onclick=()=>updateMemberStatus(m.member_id,"rejected");card.append(a,r)}c.append(card)})
+ }catch(e){c.textContent="Unable to load members: "+e.message}
 }
-async function updateMemberStatus(memberId,status){
-  try{
-    await verifyAdmin();if(!["approved","rejected"].includes(status))throw new Error("Invalid status.");
-    if(!confirm("Are you sure you want to "+status+" this member?"))return;
-    const {error}=await db.rpc("admin_set_member_status",{p_member_id:memberId,p_status:status});if(error)throw error;
-    alert("Member status updated.");await loadAdminMembers();
-  }catch(error){alert("Unable to update member: "+error.message)}
-}
-
-function applyGameAccess(enabled){
-  const allowed=enabled===true;
-  el("gameLockNotice").classList.toggle("hidden",allowed);
-  el("gameGrid").classList.toggle("hidden",!allowed);
-  el("gameGrid").classList.toggle("locked-game",!allowed);
-  if(!allowed){closeGame();el("gameGrid").classList.add("hidden");}
-}
-function requestFreeActivation(){
-  alert("To request FREE game activation, contact the SMTB admin. Your games will stay locked until the admin enables Game Access. No payment is required.");
-}
+async function updateMemberStatus(id,status){try{await verifyAdmin();if(!["approved","rejected"].includes(status))throw new Error("Invalid status.");if(!confirm("Are you sure you want to "+status+" this member?"))return;const {error}=await db.rpc("admin_set_member_status",{p_member_id:id,p_status:status});if(error)throw error;alert("Member status updated.");await loadAdminMembers()}catch(e){alert("Unable to update member: "+e.message)}}
+function applyGameAccess(enabled){const allowed=enabled===true;el("gameLockNotice").classList.toggle("hidden",allowed);el("gameGrid").classList.toggle("hidden",!allowed);el("gameGrid").classList.toggle("locked-game",!allowed);if(!allowed)closeGame()}
+function requestFreeActivation(){alert("Game access is controlled by the SMTB administrator. Cash In demo submissions do not unlock games.")}
 async function loadGameAccessMembers(){
-  const container=el("gameAccessMembers");if(!container)return;container.textContent="Loading game access...";
-  try{
-    await verifyAdmin();const {data,error}=await db.rpc("admin_list_game_access");if(error)throw error;container.innerHTML="";
-    if(!data||data.length===0){container.textContent="No members found.";return}
-    data.forEach(member=>{
-      const card=document.createElement("div");card.className="admin-member";
-      const title=document.createElement("strong");title.textContent=member.username||member.full_name||"Member";
-      const details=document.createElement("p");details.style.whiteSpace="pre-line";details.textContent="Name: "+(member.full_name||"Not provided")+"\nAccount: "+String(member.status||"pending").toUpperCase()+"\nGame Access: "+(member.game_access?"UNLOCKED":"LOCKED");
-      card.append(title,details);
-      if(member.status==="approved"){
-        const btn=document.createElement("button");btn.textContent=member.game_access?"DISABLE GAME ACCESS":"ENABLE FREE GAME ACCESS";btn.onclick=()=>setMemberGameAccess(member.member_id,!member.game_access);card.appendChild(btn);
-      }
-      container.appendChild(card);
-    });
-  }catch(error){container.textContent="Unable to load game access: "+error.message}
+ const c=el("gameAccessMembers");c.textContent="Loading game access...";
+ try{await verifyAdmin();const {data,error}=await db.rpc("admin_list_game_access");if(error)throw error;c.innerHTML="";if(!data?.length){c.textContent="No members found.";return}
+ data.forEach(m=>{const card=document.createElement("div");card.className="admin-member";const t=document.createElement("strong");t.textContent=m.username||m.full_name||"Member";const p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent="Name: "+(m.full_name||"Not provided")+"\nAccount: "+String(m.status||"pending").toUpperCase()+"\nGame Access: "+(m.game_access?"UNLOCKED":"LOCKED");card.append(t,p);if(String(m.status).toLowerCase()==="approved"){const b=document.createElement("button");b.textContent=m.game_access?"DISABLE GAME ACCESS":"ENABLE GAME ACCESS";b.onclick=()=>setMemberGameAccess(m.member_id,!m.game_access);card.append(b)}c.append(card)})
+ }catch(e){c.textContent="Unable to load game access: "+e.message}
 }
-async function setMemberGameAccess(memberId,enabled){
-  try{
-    await verifyAdmin();if(!confirm((enabled?"Enable":"Disable")+" FREE game access for this member?"))return;
-    const {data,error}=await db.rpc("admin_set_game_access",{p_member_id:memberId,p_enabled:enabled});if(error)throw error;if(data!==true)throw new Error("Access was not updated.");
-    alert("Game access updated.");await loadGameAccessMembers();
-  }catch(error){alert("Unable to update game access: "+error.message)}
-}
+async function setMemberGameAccess(id,enabled){try{await verifyAdmin();if(!confirm((enabled?"Enable":"Disable")+" game access?"))return;const {data,error}=await db.rpc("admin_set_game_access",{p_member_id:id,p_enabled:enabled});if(error)throw error;if(data!==true)throw new Error("Access was not updated.");alert("Game access updated.");await loadGameAccessMembers()}catch(e){alert("Unable to update game access: "+e.message)}}
 
 async function openGame(game){
-  clearTimer();currentGame=game;currentRoundId=null;submitting=false;el("gameGrid").style.display="none";el("gameArea").style.display="block";
-  el("gameTitle").textContent=game==="number-letter"?"🔢 Number & Letter Scramble":"🔤 Scramble Letter";
-  el("gameQuestion").textContent="Loading question...";el("gameAnswer").value="";el("questionProgress").textContent="Question 0/10";el("gameScore").textContent="Correct: 0/10";lockGame();setGameMessage("Connecting to game server...");
-  try{
-    const profile=await getProfile();if(profile.game_access!==true){applyGameAccess(false);throw new Error("Game access is locked. Request free activation from the admin.");}
-    const {data,error}=await db.rpc("start_game_round",{p_game_name:game});if(error)throw error;
-    if(!data||data.status!=="started")throw new Error(data?.message||"Unable to start game.");
-    currentRoundId=data.round_id;el("questionProgress").textContent="Question "+data.question_number+"/"+data.total_questions;
-    el("gameScore").textContent="Correct: "+data.correct_count+"/"+data.total_questions;el("gameQuestion").textContent=data.prompt||"No question received.";
-    unlockGame();setGameMessage("💜 Round started!");
-  }catch(error){lockGame();setGameMessage("❌ Unable to start game: "+error.message)}
+ clearTimer();currentGame=game;currentRoundId=null;submitting=false;el("gameGrid").style.display="none";el("gameArea").style.display="block";el("gameTitle").textContent=game==="number-letter"?"🔢 Number & Letter Scramble":"🔤 Scramble Letter";el("gameQuestion").textContent="Loading question...";el("gameAnswer").value="";lockGame();el("gameMessage").textContent="Connecting to game server...";
+ try{const p=await getProfile();if(p.game_access!==true){applyGameAccess(false);throw new Error("Game access is locked.")}const {data,error}=await db.rpc("start_game_round",{p_game_name:game});if(error)throw error;if(!data||data.status!=="started")throw new Error(data?.message||"Unable to start game.");currentRoundId=data.round_id;el("questionProgress").textContent="Question "+data.question_number+"/"+data.total_questions;el("gameScore").textContent="Correct: "+data.correct_count+"/"+data.total_questions;el("gameQuestion").textContent=data.prompt||"No question received.";unlockGame();el("gameMessage").textContent="💜 Round started!"}catch(e){lockGame();el("gameMessage").textContent="❌ Unable to start game: "+e.message}
 }
 async function submitGameAnswer(){
-  if(!canSubmit||submitting||!currentRoundId)return;const answer=el("gameAnswer").value.trim().toUpperCase();
-  if(!answer){setGameMessage("Please type your answer.");return}
-  submitting=true;lockGame();setGameMessage("Checking answer...");
-  try{
-    const {data,error}=await db.rpc("submit_game_answer",{p_round_id:currentRoundId,p_answer:answer});if(error)throw error;if(!data)throw new Error("No response received.");
-    if(data.status==="cooldown"){startCooldown(Number(data.wait_seconds)||20);return}
-    if(data.status==="accepted"){
-      el("questionProgress").textContent="Question "+data.question_number+"/"+data.total_questions;
-      el("gameScore").textContent="Correct: "+data.correct_count+"/"+data.total_questions;el("gameQuestion").textContent=data.prompt||"";el("gameAnswer").value="";
-      setGameMessage(data.is_correct?"✅ Correct!":"❌ Incorrect. Keep trying!");startCooldown(20);return;
-    }
-    if(data.status==="completed"){
-      clearTimer();currentRoundId=null;el("gameQuestion").textContent="🏁 ROUND COMPLETED!";
-      el("gameScore").textContent="Final Score: "+data.correct_count+"/"+data.total_questions;
-      setGameMessage(data.perfect?"🎉 Perfect score! Reward: "+money(data.reward):"Round completed! No reward this round.");
-      lockGame();await refreshPoints();return;
-    }throw new Error(data.message||"Unexpected response.");
-  }catch(error){setGameMessage("❌ Game submission unavailable: "+error.message);lockGame()}finally{submitting=false}
+ if(!canSubmit||submitting||!currentRoundId)return;const answer=el("gameAnswer").value.trim().toUpperCase();if(!answer){el("gameMessage").textContent="Please type your answer.";return}submitting=true;lockGame();el("gameMessage").textContent="Checking answer...";
+ try{const {data,error}=await db.rpc("submit_game_answer",{p_round_id:currentRoundId,p_answer:answer});if(error)throw error;if(!data)throw new Error("No response received.");if(data.status==="cooldown"){startCooldown(Number(data.wait_seconds)||20);return}
+  if(data.status==="accepted"){el("questionProgress").textContent="Question "+data.question_number+"/"+data.total_questions;el("gameScore").textContent="Correct: "+data.correct_count+"/"+data.total_questions;el("gameQuestion").textContent=data.prompt||"";el("gameAnswer").value="";el("gameMessage").textContent=data.is_correct?"✅ Correct!":"❌ Incorrect. Keep trying!";startCooldown(20);return}
+  if(data.status==="completed"){clearTimer();currentRoundId=null;el("gameQuestion").textContent="🏁 ROUND COMPLETED!";el("gameScore").textContent="Final Score: "+data.correct_count+"/"+data.total_questions;el("gameMessage").textContent="Round completed.";lockGame();await refreshPoints();return}
+  throw new Error(data.message||"Unexpected response.")
+ }catch(e){el("gameMessage").textContent="❌ Game submission unavailable: "+e.message;lockGame()}finally{submitting=false}
 }
-function closeGame(){clearTimer();currentRoundId=null;submitting=false;el("gameArea").style.display="none";el("gameGrid").style.display="grid";lockGame()}
-
-async function openProfile(){
-  el("dashboard").style.display="none";el("profileSection").style.display="block";const container=el("profileDetails");container.textContent="Loading profile...";
-  try{
-    const profile=await getProfile(),fields=[["Full Name",profile.full_name],["Username",profile.username],["Email",currentUser.email],["Referral Code",profile.referral_code],["Account Status",profile.status],["Game Access",profile.game_access?"UNLOCKED":"LOCKED"],["Total Points",money(profile.points)]];
-    container.innerHTML="";fields.forEach(([name,value])=>{const card=document.createElement("div");card.className="feature-card";card.textContent=name+": "+(value||"Not available");container.appendChild(card)});
-  }catch(error){container.textContent=error.message}
-}
-async function openHistory(){
-  el("dashboard").style.display="none";el("historySection").style.display="block";const container=el("historyDetails");container.textContent="Loading history...";
-  try{
-    const {data,error}=await db.from("game_history").select("game_name,answer_correct,points,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);
-    if(error)throw error;container.innerHTML="";if(!data||data.length===0){container.textContent="No game history yet.";return}
-    data.forEach(item=>{const card=document.createElement("div");card.className="feature-card";card.textContent="Game: "+item.game_name+"\nResult: "+(item.answer_correct?"Correct":"Incorrect")+"\nPoints: "+money(item.points)+"\nDate: "+new Date(item.created_at).toLocaleString();card.style.whiteSpace="pre-line";container.appendChild(card)});
-  }catch(error){container.textContent="Unable to load history: "+error.message}
-}
+function closeGame(){clearTimer();currentRoundId=null;submitting=false;if(el("gameArea"))el("gameArea").style.display="none";if(el("gameGrid"))el("gameGrid").style.display="grid";if(el("gameAnswer"))lockGame()}
+async function openProfile(){el("dashboard").style.display="none";el("profileSection").style.display="block";const c=el("profileDetails");c.textContent="Loading profile...";try{const p=await getProfile(),fields=[["Full Name",p.full_name],["Username",p.username],["Email",currentUser.email],["Referral Code",p.referral_code],["Account Status",p.status],["Game Access",p.game_access?"UNLOCKED":"LOCKED"],["Total Points",money(p.points)]];c.innerHTML="";fields.forEach(([n,v])=>{const d=document.createElement("div");d.className="feature-card";d.textContent=n+": "+(v||"Not available");c.append(d)})}catch(e){c.textContent=e.message}}
+async function openHistory(){el("dashboard").style.display="none";el("historySection").style.display="block";const c=el("historyDetails");c.textContent="Loading history...";try{const {data,error}=await db.from("game_history").select("game_name,answer_correct,points,created_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(50);if(error)throw error;c.innerHTML="";if(!data?.length){c.textContent="No game history yet.";return}data.forEach(i=>{const d=document.createElement("div");d.className="feature-card";d.style.whiteSpace="pre-line";d.textContent="Game: "+i.game_name+"\nResult: "+(i.answer_correct?"Correct":"Incorrect")+"\nPoints: "+money(i.points)+"\nDate: "+new Date(i.created_at).toLocaleString();c.append(d)})}catch(e){c.textContent="Unable to load history: "+e.message}}
 function backToDashboard(){el("profileSection").style.display="none";el("historySection").style.display="none";el("dashboard").style.display="block"}
 
-async function openCashOut(){
-  el("mainContainer").style.display="none";el("cashOutSection").style.display="block";el("cashOutBalance").textContent="Loading...";el("cashOutHistory").textContent="Loading requests...";
-  try{await refreshPoints();await loadCashOutHistory()}catch(error){el("cashOutBalance").textContent="Unavailable";el("cashOutHistory").textContent=error.message}
+/* Cash In demo: requests stay in this browser session only. No payment is collected. */
+function openCashIn(){el("mainContainer").style.display="none";el("cashOutSection").style.display="none";el("cashInSection").style.display="block";el("cashInBalance").textContent=money(currentBalance);renderMyDemoCashins()}
+function closeCashIn(){el("cashInSection").style.display="none";el("mainContainer").style.display="block"}
+function showCashInQR(){const method=document.querySelector('input[name="cashInMethod"]:checked')?.value;el("cashInQR").innerHTML=method?("✧<br><strong>"+method+" QR placeholder</strong><br><small>Demo only. No scannable payment code is provided.</small>"):"Select GCash or Maya"}
+function previewReceipt(event){const file=event.target.files?.[0],img=el("receiptPreview");if(!file){img.classList.add("hidden");return}if(!file.type.startsWith("image/")){alert("Please select an image file.");event.target.value="";img.classList.add("hidden");return}const reader=new FileReader();reader.onload=()=>{img.src=reader.result;img.classList.remove("hidden")};reader.readAsDataURL(file)}
+function submitDemoCashIn(){
+ const method=document.querySelector('input[name="cashInMethod"]:checked')?.value,amount=Number(el("cashInAmount").value),ref=el("cashInReference").value.trim(),file=el("cashInReceipt").files?.[0];
+ if(!method||!Number.isFinite(amount)||amount<=0||!ref||!file){alert("Choose a demo method, enter an amount and reference, and select a receipt image.");return}
+ demoCashins.push({id:Date.now(),user:currentUser?.email||"Demo user",method,amount,reference:ref,fileName:file.name,status:"DEMO PENDING"});
+ alert("Demo request recorded in this browser session only. No payment was sent, verified, or credited.");el("cashInAmount").value="";el("cashInReference").value="";el("cashInReceipt").value="";el("receiptPreview").classList.add("hidden");document.querySelectorAll('input[name="cashInMethod"]').forEach(x=>x.checked=false);showCashInQR();renderMyDemoCashins();renderDemoCashins()
 }
+function renderMyDemoCashins(){const c=el("cashInHistory");c.innerHTML="";const mine=demoCashins.filter(x=>x.user===(currentUser?.email||"Demo user"));if(!mine.length){c.textContent="No demo requests yet.";return}mine.slice().reverse().forEach(x=>{const d=document.createElement("div");d.className="cash-item";d.textContent="Demo Request #"+x.id+"\nMethod: "+x.method+"\nAmount: "+money(x.amount)+"\nReference: "+x.reference+"\nReceipt file: "+x.fileName+"\nStatus: "+x.status;c.append(d)})}
+function renderDemoCashins(){const c=el("adminCashins");if(!c)return;c.innerHTML="";if(!demoCashins.length){c.textContent="No demo requests in this browser session.";return}demoCashins.slice().reverse().forEach(x=>{const d=document.createElement("div");d.className="admin-member";const p=document.createElement("p");p.style.whiteSpace="pre-line";p.textContent="User: "+x.user+"\nMethod: "+x.method+"\nDemo amount: "+money(x.amount)+"\nReference: "+x.reference+"\nReceipt filename: "+x.fileName+"\nStatus: "+x.status;d.append(p);const note=document.createElement("small");note.textContent="Demo-only record. Do not use to approve real payments or unlock paid features.";d.append(note);c.append(d)})}
+
+/* Existing Cash Out request workflow retained. */
+async function openCashOut(){el("mainContainer").style.display="none";el("cashInSection").style.display="none";el("cashOutSection").style.display="block";el("cashOutBalance").textContent="Loading...";el("cashOutHistory").textContent="Loading requests...";try{await refreshPoints();await loadCashOutHistory()}catch(e){el("cashOutBalance").textContent="Unavailable";el("cashOutHistory").textContent=e.message}}
 function closeCashOut(){el("cashOutSection").style.display="none";el("mainContainer").style.display="block"}
 async function submitCashOut(){
-  const btn=el("cashOutButton"),amount=Number(el("cashOutAmount").value),method=el("cashOutMethod").value,name=el("cashOutName").value.trim(),number=el("cashOutNumber").value.trim();
-  if(!Number.isSafeInteger(amount)||amount<=0){alert("Enter a valid whole-number amount.");return}
-  if(amount>currentBalance){alert("Insufficient balance.");return}
-  if(!method||!name||!number){alert("Please complete all withdrawal details.");return}
-  if(!/^[0-9+\-\s]{7,20}$/.test(number)){alert("Please check your account number.");return}
-  if(!confirm("Submit this cash-out request for "+money(amount)+"?\n\nPoints will only be deducted if an admin approves it. No money is transferred automatically."))return;
-  btn.disabled=true;btn.textContent="SUBMITTING...";
-  try{
-    const {error}=await db.from("cashout_requests").insert({user_id:currentUser.id,amount,payment_method:method,account_name:name,account_number:number,status:"PENDING"});
-    if(error)throw error;alert("Cash-out request submitted for review. No points have been deducted yet.");
-    el("cashOutAmount").value="";el("cashOutMethod").value="";el("cashOutName").value="";el("cashOutNumber").value="";
-    await loadCashOutHistory();
-  }catch(error){alert("Unable to submit request: "+error.message)}
-  finally{btn.disabled=false;btn.textContent="SUBMIT REQUEST"}
+ const btn=el("cashOutButton"),amount=Number(el("cashOutAmount").value),method=el("cashOutMethod").value,name=el("cashOutName").value.trim(),number=el("cashOutNumber").value.trim();
+ if(!Number.isSafeInteger(amount)||amount<=0){alert("Enter a valid whole-number amount.");return}if(amount>currentBalance){alert("Insufficient balance.");return}if(!method||!name||!number){alert("Please complete all withdrawal details.");return}if(!/^[0-9+\\-\\s]{7,20}$/.test(number)){alert("Please check your account number.");return}
+ if(!confirm("Submit this cash-out request for "+money(amount)+"? No money is transferred automatically."))return;btn.disabled=true;btn.textContent="SUBMITTING...";
+ try{const {error}=await db.from("cashout_requests").insert({user_id:currentUser.id,amount,payment_method:method,account_name:name,account_number:number,status:"PENDING"});if(error)throw error;alert("Cash-out request submitted for review.");el("cashOutAmount").value="";el("cashOutMethod").value="";el("cashOutName").value="";el("cashOutNumber").value="";await loadCashOutHistory()}catch(e){alert("Unable to submit request: "+e.message)}finally{btn.disabled=false;btn.textContent="SUBMIT REQUEST"}
 }
-async function loadCashOutHistory(){
-  const container=el("cashOutHistory");container.textContent="Loading requests...";
-  try{
-    const {data,error}=await db.from("cashout_requests").select("id,amount,payment_method,status,admin_note,transaction_reference,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);
-    if(error)throw error;container.innerHTML="";
-    if(!data||data.length===0){container.textContent="No cash-out requests yet.";return}
-    data.forEach(item=>{
-      const card=document.createElement("div");card.className="cash-item";
-      card.textContent="Request #"+item.id+"\nAmount: "+money(item.amount)+"\nMethod: "+item.payment_method+"\nStatus: "+String(item.status).toUpperCase()+"\nDate: "+new Date(item.created_at).toLocaleString()+(item.admin_note?"\nAdmin Note: "+item.admin_note:"")+(item.transaction_reference?"\nTransaction Reference: "+item.transaction_reference:"");
-      container.appendChild(card);
-    });
-  }catch(error){container.textContent="Unable to load requests: "+error.message}
-}
-
-// ADMIN CASH OUT MANAGEMENT
-async function loadAdminCashouts(){
-  const container=el("adminCashouts");container.textContent="Loading cash-out requests...";
-  try{
-    await verifyAdmin();const {data,error}=await db.rpc("admin_list_cashouts");if(error)throw error;container.innerHTML="";
-    if(!data||data.length===0){container.textContent="No withdrawal requests found.";return}
-    data.forEach(item=>{
-      const card=document.createElement("div");card.className="cashout-admin-card";
-      const details=document.createElement("p");
-      details.textContent="Request ID: #"+item.request_id+"\nMember: "+(item.member_name||"Unknown")+"\nUsername: @"+(item.username||"Unknown")+"\nAmount: "+money(item.amount)+"\nPayment Method: "+item.payment_method+"\nAccount Name: "+item.account_name+"\nAccount Number: "+item.account_number+"\nSubmitted: "+new Date(item.created_at).toLocaleString()+"\nAdmin Note: "+(item.admin_note||"None")+"\nTransaction Reference: "+(item.transaction_reference||"Not recorded");
-      const status=document.createElement("div");status.className="cash-status";status.textContent=String(item.status).toUpperCase();card.append(details,status);
-      const state=String(item.status).toUpperCase();
-      if(state==="PENDING"){
-        const approve=document.createElement("button");approve.className="cash-approve";approve.textContent="APPROVE";approve.onclick=()=>reviewCashout(item.request_id,"APPROVE");
-        const reject=document.createElement("button");reject.className="cash-reject";reject.textContent="REJECT";reject.onclick=()=>reviewCashout(item.request_id,"REJECT");card.append(approve,reject);
-      }
-      if(state==="APPROVED"){
-        const paid=document.createElement("button");paid.className="cash-paid";paid.textContent="RECORD CONFIRMED PAYMENT";paid.onclick=()=>markCashoutPaid(item.request_id);card.appendChild(paid);
-      }
-      container.appendChild(card);
-    });
-  }catch(error){container.textContent="Unable to load requests: "+error.message}
-}
-async function reviewCashout(requestId,action){
-  try{
-    await verifyAdmin();const note=prompt("Enter an admin note (optional):");if(note===null)return;
-    if(!confirm(action+" cash-out request #"+requestId+"?"))return;
-    const {data,error}=await db.rpc("admin_review_cashout",{p_request_id:requestId,p_action:action,p_admin_note:note.trim()||null});
-    if(error)throw error;if(data!==true)throw new Error("Request was not processed.");
-    alert(action==="APPROVE"?"Request approved. Points were deducted once.":"Request rejected. No points were deducted.");
-    await refreshPoints();await loadAdminCashouts();
-  }catch(error){alert("Cash-out review failed: "+error.message)}
-}
-async function markCashoutPaid(requestId){
-  try{
-    await verifyAdmin();
-    if(!confirm("Continue only if an authorized adult account holder has independently confirmed the actual transfer is complete.\n\nMark request #"+requestId+" as PAID?"))return;
-    const reference=prompt("Enter the verified transaction reference:");if(!reference||!reference.trim()){alert("Transaction reference is required.");return}
-    const {data,error}=await db.rpc("admin_mark_cashout_paid",{p_request_id:requestId,p_reference:reference.trim()});
-    if(error)throw error;if(data!==true)throw new Error("Payment record was not updated.");
-    alert("Payment record updated to PAID.");await loadAdminCashouts();
-  }catch(error){alert("Unable to record payment: "+error.message)}
-}
-
-async function logout(){
-  clearTimer();currentRoundId=null;canSubmit=false;submitting=false;await db.auth.signOut();currentUser=null;currentBalance=0;
-  el("dashboard").style.display="none";el("authSection").style.display="block";el("adminPanel").classList.add("hidden");
-  el("profileSection").style.display="none";el("historySection").style.display="none";el("cashOutSection").style.display="none";el("mainContainer").style.display="block";
-  el("authForm").reset();showLogin();message("You have been logged out.");
-}
-async function checkSession(){
-  const {data,error}=await db.auth.getSession();if(error){message(error.message,"#ff9aaa");return}
-  if(data.session)await showDashboard(data.session.user);
-}
-checkSession();
+async function loadCashOutHistory(){const c=el("cashOutHistory");c.textContent="Loading requests...";try{const {data,error}=await db.from("cashout_requests").select("id,amount,payment_method,status,admin_note,transaction_reference,created_at,reviewed_at").eq("user_id",currentUser.id).order("created_at",{ascending:false}).limit(30);if(error)throw error;c.innerHTML="";if(!data?.length){c.textContent="No cash-out requests yet.";return}data.forEach(i=>{const d=document.createElement("div");d.className="cash-item";d.textContent="Request #"+i.id+"\nAmount: "+money(i.amount)+"\nMethod: "+i.payment_method+"\nStatus: "+String(i.status).toUpperCase()+"\nDate: "+new Date(i.created_at).toLocaleString()+(i.admin_note?"\nAdmin Note: "+i.admin_note:"")+(i.transaction_reference?"\nTransaction Reference: "+i.transaction_reference:"");c.append(d)})}catch(e){c.textContent="Unable to load requests: "+e.message}}
+async function loadAdminCashouts(){const c=el("adminCashouts");c.textContent="Loading cash-out requests...";try{await verifyAdmin();const {data,error}=await db.rpc("admin_list_cashouts");if(error)throw error;c.innerHTML="";if(!data?.length){c.textContent="No withdrawal requests found.";return}data.forEach(i=>{const d=document.createElement("div");d.className="cashout-admin-card";const p=document.createElement("p");p.textContent="Request ID: #"+i.request_id+"\nMember: "+(i.member_name||"Unknown")+"\nUsername: @"+(i.username||"Unknown")+"\nAmount: "+money(i.amount)+"\nPayment Method: "+i.payment_method+"\nAccount Name: "+i.account_name+"\nAccount Number: "+i.account_number+"\nSubmitted: "+new Date(i.created_at).toLocaleString()+"\nAdmin Note: "+(i.admin_note||"None")+"\nTransaction Reference: "+(i.transaction_reference||"Not recorded");const s=document.createElement("div");s.className="cash-status";s.textContent=String(i.status).toUpperCase();d.append(p,s);const state=String(i.status).toUpperCase();if(state==="PENDING"){const a=document.createElement("button");a.className="cash-approve";a.textContent="APPROVE";a.onclick=()=>reviewCashout(i.request_id,"APPROVE");const r=document.createElement("button");r.className="cash-reject";r.textContent="REJECT";r.onclick=()=>reviewCashout(i.request_id,"REJECT");d.append(a,r)}if(state==="APPROVED"){const b=document.createElement("button");b.className="cash-paid";b.textContent="RECORD CONFIRMED PAYMENT";b.onclick=()=>markCashoutPaid(i.request_id);d.append(b)}c.append(d)})}catch(e){c.textContent="Unable to load requests: "+e.message}}
+async function reviewCashout(id,action){try{await verifyAdmin();const note=prompt("Enter an admin note (optional):");if(note===null)return;if(!confirm(action+" cash-out request #"+id+"?"))return;const {data,error}=await db.rpc("admin_review_cashout",{p_request_id:id,p_action:action,p_admin_note:note.trim()||null});if(error)throw error;if(data!==true)throw new Error("Request was not processed.");alert(action==="APPROVE"?"Request approved.":"Request rejected.");await refreshPoints();await loadAdminCashouts()}catch(e){alert("Cash-out review failed: "+e.message)}}
+async function markCashoutPaid(id){try{await verifyAdmin();if(!confirm("Only continue if an authorized adult account holder confirmed the transfer. Mark request #"+id+" as PAID?"))return;const ref=prompt("Enter verified transaction reference:");if(!ref||!ref.trim())return;const {data,error}=await db.rpc("admin_mark_cashout_paid",{p_request_id:id,p_reference:ref.trim()});if(error)throw error;if(data!==true)throw new Error("Payment record was not updated.");alert("Payment record updated.");await loadAdminCashouts()}catch(e){alert("Unable to record payment: "+e.message)}}
+async function logout(){clearTimer();currentRoundId=null;canSubmit=false;submitting=false;await db.auth.signOut();currentUser=null;currentBalance=0;["dashboard","profileSection","historySection","cashOutSection","cashInSection"].forEach(id=>el(id).style.display="none");el("mainContainer").style.display="block";el("authSection").style.display="block";el("adminPanel").classList.add("hidden");el("authForm").reset();showLogin();message("You have been logged out.")}
+async function checkSession(){const {data,error}=await db.auth.getSession();if(error){message(error.message,"#ff9aaa");return}if(data.session)await showDashboard(data.session.user)}
+if(SUPABASE_KEY==="PASTE_YOUR_EXISTING_SUPABASE_ANON_KEY_HERE"){message("Add your existing Supabase anon key in the code before using login.");}else{checkSession()}
 </script>
 </body>
 </html>
